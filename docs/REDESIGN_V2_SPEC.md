@@ -390,9 +390,9 @@ zsh 에 `shot` 별칭이 있어 같은 이름의 함수를 못 만든다. 스크
 | 2026-10-15 | 사용자 | 영어 홈 '만드는 방식' 첫 카드는 기관명 직역 대신 일반화 문장 유지 | en/index.njk |
 | 2026-10-15 | Claude | 시안 satpic 의 광고 고지가 줄어 있던 것을 §9 규칙대로 옛 문장으로 복원 | satpic ko |
 | 2026-10-15 | 사용자 | apttradechart 는 스크린샷 없이 글로(plain 히어로 + 3단 카드). aptrentchart 도 같은 구성 준용 | 두 페이지 |
-| 2026-10-15 | 사용자 | 아이콘 추가 승인 — acqtax(`AndroidStudioProjectsData/AcqTax(취득세)/playstore/main512.png`), apttradechart(`…/AptTradeChart(아파트실거래가)/image/main512.png`) | apps.json iconReady |
+| 2026-10-15 | 사용자 | 아이콘 추가 승인 — acqtax(`AndroidStudioProjectsData/AcqTax-취득세/icon/main512.png`), apttradechart(`…/AptTradeChart(아파트실거래가)/image/main512.png`) | apps.json iconReady |
 | 2026-10-15 | Claude | realestatecal·myweathertw 아이콘은 propertytax 와 같은 경로 규칙(`app/src/main/ic_launcher-playstore.png`)에서 확인 후 추가. finedustmap 은 원본 못 찾음 → 첫 글자 | apps.json |
-| 2026-10-15 | Claude | myweather 옛 스크린샷이 288px 라 흐림 → `AndroidStudioProjectsData/날씨비서/screenshot/framed`(2026-05, 베젤·광고 없음)에서 가져옴 | myweather/screenshots/ |
+| 2026-10-15 | Claude | myweather 옛 스크린샷이 288px 라 흐림 → `AndroidStudioProjectsData/MyWeather-날씨비서/playstore/screenshot/ko-KR`(2026-05, 베젤·광고 없음)에서 가져옴 | myweather/screenshots/ |
 | 2026-10-15 | Claude | 옛 페이지에 가격 정보가 없는 앱(agemap·weatherno)은 "무료" 표기를 넣지 않음 | 두 앱 |
 | 2026-10-15 | Claude | weatherno 는 사이드바(app.njk) 메뉴가 "소개" 하나뿐이라 `.doc-layout` 없이 stub 으로 이전 | weatherno ko/en |
 | 2026-10-15 | Claude | 계산 사례가 있는 3쪽(acqtax·mysalary·gifttax)에 `m.case` 사용, 조건 문단용 `note` 추가 | macros |
