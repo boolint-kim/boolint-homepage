@@ -1,143 +1,179 @@
 ---
 layout: layouts/v2.njk
 lang: en
-title: "Korea Traffic CCTV — Road cameras and weather radar on one map"
-description: "Watch live road cameras across Korea — expressways, national highways, and city streets — on a single map, with rain and snow radar layered on top."
+title: "Korea CCTV Live — Traffic cameras, snow and road ice on one map"
+description: "Watch live traffic CCTV across Korea — expressways, national highways and city streets in Seoul, Busan and beyond — on one map, with snow cover, road ice warnings, incidents and rain radar. Free, no sign-up."
 alternateLang: ko
 alternateUrl: /camlocation/
 ---
-{# 앱 소개(영어) — 한국어 /camlocation/ 과 같은 구조. 원고는 옛 영어 페이지 본문 #}
+{# 앱 소개(영어) — 한국어 /camlocation/ 과 같은 구조. 2026-12-17 갱신: 실시간 HLS(1.9.6)·적설 격자(1.9.7)·노면(1.9.2)·돌발(1.9.3) 반영 + FAQ.
+   스크린샷은 스토어 원본(playstore/screenshot/en-US)에서 하단 광고 띠를 잘라 낸 것 #}
 {% import "v2/macros.njk" as m %}
 {% set app = apps | bySlug('camlocation') %}
 {% set playUrl = 'https://play.google.com/store/apps/details?id=' + app.packageName + '&hl=en&gl=US' %}
-{% set shots = '/assets/images/camlocation/screenshots/' %}
+{% set shots = '/assets/images/camlocation/screenshots/en/' %}
 
 {{ m.appHero({
   app: app, lang: 'en',
   category: 'Weather & Road Live', tags: ['Android · iOS', 'Free'],
   title: 'Korea Traffic CCTV',
-  lead: 'Watch live road cameras across Korea — expressways, national highways, and city streets — on a single map, with rain and snow radar layered on top.',
+  lead: 'Watch live road cameras across Korea — expressways, national highways and city streets — on one map. Snow on the ground, icy road surfaces, accidents and rain radar sit on the same map, so you can check the road before you leave.',
   playUrl: playUrl, appStoreUrl: app.appStoreUrl,
-  facts: ['No sign-up', 'Android 8.0 or later', 'English · Korean', 'Dark mode'],
+  facts: ['No sign-up', 'English · Korean', 'Android 8.0 or later · iOS', 'Dark mode'],
   shots: [
-    { src: shots + '01_map_overview.webp', w: 720, h: 1524 },
-    { src: shots + '03_video_single.webp', w: 720, h: 1524 }
+    { src: shots + '02_map.webp', w: 720, h: 1443 },
+    { src: shots + '04_live.webp', w: 720, h: 1287 }
   ]
 }) }}
 
 {{ m.facts([
   { num: '7', label: 'Camera sources · UTIC, ITS + Seoul, Gyeonggi, Busan, Daegu, Jeju' },
-  { num: '5–10 min', label: 'Behind real time · live video inside the app' },
+  { num: '~10 s', label: 'Expressway live delay · national highways 30–45 s' },
   { num: '6-split', label: 'Nearby cameras playing at once' },
-  { num: 'Rain · snow', label: 'Weather radar layered on the map' }
+  { num: 'Snow · ice', label: 'Snow cover and road surface from KMA, October to April' }
 ]) }}
 
-{% call m.feat({ eyebrow: 'Map', title: 'Every camera in Korea,<br>on one map',
-  shots: [ { src: shots + '01_map_overview.webp', alt: 'Road cameras across Korea shown on the map', w: 720, h: 1524 } ] }) %}
-  <p>Expressway cameras are run by the Korea Expressway Corporation, national highways by MOLIT's ITS, and city streets by each municipality. Cameras from the National Police UTIC, MOLIT's ITS, and the Seoul, Gyeonggi, Busan, Daegu, and Jeju open APIs are merged into one map.</p>
+{% call m.feat({ eyebrow: 'Map', title: 'Every traffic camera in Korea,<br>on one map',
+  shots: [ { src: shots + '02_map.webp', alt: 'Traffic CCTV cameras across Korea shown on the map', w: 720, h: 1443 } ] }) %}
+  <p>Expressway cameras come from the national ITS, city streets from each local government, and the police UTIC covers the rest. The app merges them with the Seoul, Gyeonggi, Busan, Daegu and Jeju feeds into one map — from Seoul and Incheon down to Busan and Jeju.</p>
   <ul class="checks">
-    <li><strong>Expressway · National highway · Urban motorway · Regular road</strong>, each with its own color and icon</li>
-    <li>Markers <strong>cluster and thin automatically</strong> with the zoom level</li>
-    <li>One-tap switch between <strong>satellite and standard map</strong></li>
+    <li><strong>Expressway · National highway · Urban motorway · Regular road</strong>, each with its own marker</li>
+    <li>Filter by road type or by road name, such as the <strong>Gyeongbu or Yeongdong Expressway</strong></li>
+    <li>Standard or satellite map, light or dark</li>
   </ul>
 {% endcall %}
 
-{% call m.feat({ eyebrow: 'Live video', title: 'Tap a marker,<br>watch it live', soft: true, flip: true,
-  shots: [ { src: shots + '03_video_single.webp', alt: 'Live CCTV video after tapping a marker — Incheon Bridge', w: 720, h: 1524 } ] }) %}
-  <p>Tap any marker and live video starts instantly. No external browser, no separate player — it streams inside the app.</p>
+{% call m.feat({ eyebrow: 'Live video', title: 'Tap a marker,<br>watch the road live', soft: true, flip: true,
+  shots: [ { src: shots + '04_live.webp', alt: 'Live video from an expressway camera in snow — Yeongdong Expressway', w: 720, h: 1287 } ] }) %}
+  <p>Tap any marker and the video starts inside the app. Expressway and national highway cameras play as live streams, not old recorded clips.</p>
   <ul class="checks">
-    <li>HLS streams — <strong>5–10 minutes</strong> behind real time</li>
-    <li><strong>Pinch zoom, drag, double-tap zoom</strong> to control the frame</li>
-    <li>Left / right arrows jump to <strong>the next camera on the same road</strong> — watch along the route</li>
+    <li>Expressways about <strong>10 seconds</strong> behind real time, national highways <strong>30–45 seconds</strong></li>
+    <li>Left / right arrows jump to <strong>the next camera on the same road</strong></li>
+    <li>If a live stream won't open, that camera falls back to its latest recording with an orange <strong>Recorded</strong> badge</li>
+    <li>On LTE or 5G, playback <strong>pauses by itself</strong> when you stop touching the screen, so a forgotten grid doesn't eat your data</li>
   </ul>
 {% endcall %}
 
-{% call m.feat({ eyebrow: 'Nearby', title: 'Several nearby cameras<br>at once',
-  shots: [
-    { src: shots + '05_nearby_grid.webp', alt: 'Nearby cameras in a 6-split grid', w: 720, h: 1524 },
-    { src: shots + '04_nearby_list.webp', alt: 'Nearby cameras in list view — large videos one per row', w: 720, h: 1524 }
-  ] }) %}
-  <p>The search button at the bottom of the map streams the cameras nearest the current map center, all at the same time — handy for checking your commute route.</p>
+{% call m.feat({ eyebrow: 'Snow cover', title: 'See where the snow<br>is lying on the ground',
+  shots: [ { src: shots + '01_snow.webp', alt: 'Snow cover layer — white areas where snow is on the ground, with a 25 cm estimate card', w: 720, h: 1443 } ] }) %}
+  <p>In winter the snow button paints the areas where snow is lying on the ground, using snow depth observed by the Korea Meteorological Administration (KMA). Tap the white area to read the estimated depth in centimeters and the nearest station.</p>
   <ul class="checks">
-    <li><strong>6-split grid</strong> for multi-monitor style watching</li>
-    <li><strong>Pinch zoom and pan</strong> on the grid; tap a cell to expand it</li>
-    <li>Switch to <strong>list view</strong> for large videos stacked one per row</li>
+    <li>Spread from nearby stations and <strong>adjusted for terrain height</strong> — a snowy mountain top no longer paints the valley road below</li>
+    <li>Refreshes by itself while you stay on the map</li>
+    <li>Shown from <strong>October to April</strong></li>
+  </ul>
+{% endcall %}
+
+{% call m.feat({ eyebrow: 'Road surface · Incidents', title: 'Icy roads and accidents,<br>marked on the map', soft: true, flip: true,
+  shots: [ { src: shots + '01b_road.webp', alt: 'Road surface warnings — yellow signs where expressway sensors report ice or snow', w: 720, h: 1443 } ] }) %}
+  <p>KMA road weather stations along the expressways report the road surface itself. Where they read ice, snow or the start of freezing, a yellow warning sign appears on the map.</p>
+  <ul class="checks">
+    <li><strong>383 expressway stations</strong> — ice, snow, freezing, de-icer, low visibility</li>
+    <li>Incident layer from the national ITS: <strong>accidents, congestion, broken-down vehicles, obstacles, weather</strong>, updated every 3 minutes</li>
+    <li>Tap an incident, then <strong>View CCTV</strong> to open the nearest camera on the same road</li>
+  </ul>
+{% endcall %}
+
+{% call m.feat({ eyebrow: 'Nearby', title: 'Six nearby cameras<br>at once',
+  shots: [ { src: shots + '03_nearby.webp', alt: 'Six nearby cameras playing in a grid', w: 720, h: 1443 } ] }) %}
+  <p>The nearby button streams the cameras closest to the center of the map, all at the same time — handy for checking your commute or the roads around a destination.</p>
+  <ul class="checks">
+    <li><strong>6-split grid</strong>, or a list with one large video per row</li>
+    <li>Each cell shows <strong>direction and distance</strong> from the map center</li>
+    <li>Tap a cell to open that camera on its own</li>
   </ul>
 {% endcall %}
 
 {% call m.feat({ eyebrow: 'Weather radar', title: 'See where the rain<br>is heading over the road', soft: true, flip: true,
-  shots: [ { src: shots + '09_radar.webp', alt: 'Rain radar overlay — precipitation layered over the map', w: 720, h: 1524 } ] }) %}
-  <p>The radar button on the right side of the map toggles rain or snow overlays. You see where the rain cloud is moving on top of the road cameras, so the reroute call happens right before you leave.</p>
+  shots: [ { src: shots + '05_radar.webp', alt: 'Rain radar animation layered over the map', w: 720, h: 1443 } ] }) %}
+  <p>The radar button layers KMA rain and snow radar over the camera map as a time-lapse, so you can see where the rain is moving before you pick a route.</p>
   <ul class="checks">
-    <li>Korea Meteorological Administration radar as a <strong>time-lapse animation</strong> over the map</li>
+    <li>Radar <strong>re-projected to match the map</strong>, so rain sits over the right roads</li>
     <li>An <strong>opacity slider</strong> to see roads and precipitation together</li>
-    <li><strong>Rain / snow</strong> toggle — read storm zones at a glance</li>
+    <li>Rain or rain-and-snow view</li>
   </ul>
 {% endcall %}
 
-{% call m.feat({ eyebrow: 'Favorites', title: 'Pin the cameras<br>you always watch',
-  shots: [ { src: shots + '06_favor.webp', alt: 'Favorites — swipe through saved cameras', w: 720, h: 1524 } ] }) %}
-  <p>If there are cameras you check every day on your commute, tap the star once to save them.</p>
+{% call m.feat({ eyebrow: 'Road trip · Favorites', title: 'Ride along a road,<br>camera by camera',
+  shots: [
+    { src: shots + '06_trip.webp', alt: 'Road trip — cameras along the Yeongdong Expressway play one after another', w: 720, h: 1443 },
+    { src: shots + '08_favorite.webp', alt: 'Favorites — saved cameras in a list', w: 720, h: 1443 }
+  ] }) %}
+  <p>Road trip plays the cameras along one road one after another, so you can follow a whole expressway from your seat. Favorites keep the cameras you check every day.</p>
   <ul class="checks">
-    <li>Tap an item and it plays <strong>live in the slot at the top</strong></li>
-    <li><strong>Swipe left or right</strong> to cycle through your favorites</li>
-    <li>If a camera ID changes, <strong>coordinate-based matching</strong> reconnects the camera at the same spot</li>
+    <li>Road trip runs <strong>toward a direction you choose</strong>, or one full loop</li>
+    <li>Tap a favorite and it plays in the slot at the top; swipe to the next</li>
+    <li>Share a camera as <strong>an image or a link</strong></li>
   </ul>
 {% endcall %}
 
 {{ m.compare({ eyebrow: 'Versus other apps', title: 'What makes it different', cards: [
-  { vs: "Versus MOLIT's ITS app", title: 'Beyond the expressways', text: 'ITS focuses on expressways and national highways. Korea Traffic CCTV merges UTIC + ITS + 5 municipal sources + fixed cameras into one map.' },
-  { vs: 'Versus municipal CCTV sites', title: 'Authentication, out of sight', text: "Each site has its own login and auth, and city-street cameras are scattered. The app's own proxy server (campx.boolint.com) plus Cloudflare caching handle the authentication invisibly." },
-  { vs: 'Versus opening radar separately', title: 'One screen, one decision', text: 'Rain and snow distribution overlays on the same screen as the road video, so reroute decisions happen in one glance.' }
+  { vs: "Versus the national ITS app", title: 'Beyond the expressways', text: 'ITS covers expressways and national highways. Korea Traffic CCTV adds city streets from UTIC and five local governments on the same map.' },
+  { vs: 'Versus local CCTV websites', title: 'No logins, no plugins', text: 'Each city site has its own page and player. The app opens them all from one map, with live video inside the app.' },
+  { vs: 'Versus a separate weather app', title: 'One screen, one decision', text: 'Snow on the ground, icy road surfaces, accidents and radar sit on the same map as the cameras.' }
 ] }) }}
 
-{% call m.more('See all features', 'Filters · Fixed cameras · Map & theme · Merged sources') %}
+{% call m.more('Frequently asked questions', 'Is it live · Is it free · Which cities · English') %}
   <div>
-    <h4>Filter by road type and road name</h4>
-    <ul>
-      <li>Step 1 — road type: expressway / national highway / regular road</li>
-      <li>Step 2 — road name: specific routes like Gyeongbu, Donghae, Seohaean</li>
-      <li>Select all / Clear all for a quick reset</li>
-      <li>e.g. "Gyeongbu Expressway only" shows just the cameras along that route</li>
-    </ul>
+    <h4>Is the video really live?</h4>
+    <p>Expressway and national highway cameras play as live streams — about 10 seconds behind on expressways and 30–45 seconds on national highways. City cameras depend on each local government's feed. If a live stream fails, the app shows the latest recording and marks it <strong>Recorded</strong>.</p>
   </div>
+  <div>
+    <h4>Is it free? Do I need an account?</h4>
+    <p>Free, with ads. There is no sign-up and no in-app purchase. Open the app and tap a marker.</p>
+  </div>
+  <div>
+    <h4>Which roads and cities are covered?</h4>
+    <p>Expressways and national highways nationwide, plus city streets in Seoul, Gyeonggi, Incheon, Busan, Daegu, Jeju and other areas covered by the police UTIC — the same public cameras Koreans use to check traffic.</p>
+  </div>
+  <div>
+    <h4>Can I use it in English?</h4>
+    <p>Yes. The app follows your phone's language — English or Korean. Camera names come from Korean public data, so many of them stay in Korean.</p>
+  </div>
+  <div>
+    <h4>How do I check snow or icy roads before a ski trip?</h4>
+    <p>Turn on the snow button to see where snow is lying, and the road surface button for ice warnings on the expressways. Then tap a camera on your route — for example on the Yeongdong Expressway toward Pyeongchang — to see the road itself.</p>
+  </div>
+  <div>
+    <h4>How much mobile data does it use?</h4>
+    <p>One live camera uses roughly 11 MB a minute; six at once can use 40–90 MB a minute. On LTE or 5G the app pauses by itself when you stop touching the screen. Wi-Fi is best for long viewing.</p>
+  </div>
+{% endcall %}
+
+{% call m.more('See all features', 'Fixed cameras · Map & theme · Sharing') %}
   <div>
     <h4>Fixed-camera info</h4>
     <ul>
-      <li>Fixed cameras without traffic video on the same map — school zones, neighborhood safety, traffic and parking enforcement, school grounds, disaster monitoring, railroads — each with a purpose-specific icon</li>
-      <li>Operating agency · phone number (tap to dial)</li>
-      <li>Purpose · number of cameras · resolution · viewing direction · installation date</li>
-      <li>One-tap links to Google Street View, Kakao Road View, Naver Street View</li>
-      <li>Check camera locations around your home, or the responsible agency after an incident</li>
+      <li>Fixed cameras without traffic video on the same map — school zones, neighborhood safety, traffic and parking enforcement, disaster monitoring — each with its own icon</li>
+      <li>Operating agency, phone number, purpose, number of cameras, viewing direction and installation date</li>
+      <li>One-tap links to Google Street View, Kakao Road View and Naver Street View</li>
     </ul>
   </div>
   <div>
     <h4>Map, video and theme</h4>
     <ul>
-      <li>Remembers your last camera position and zoom, and reopens right there</li>
-      <li>Rotate to landscape for automatic full-screen, back to portrait to revert</li>
-      <li>Light / Dark / System theme</li>
-      <li>The map itself can be light or dark independently — easier on the eyes at night</li>
+      <li>Reopens at your last map position and zoom</li>
+      <li>Rotate to landscape for full screen; pinch, drag and double-tap to zoom the video</li>
+      <li>Light / Dark / System theme, and the map can be light or dark on its own</li>
+      <li>Map buttons show their names the first few times you use them</li>
     </ul>
   </div>
   <div>
-    <h4>Scattered sources, one app</h4>
+    <h4>Sharing</h4>
     <ul>
-      <li>Expressways, national highways and city streets each come from a different operator</li>
-      <li>Every website has its own login, authentication, or plugin requirement</li>
-      <li>Weather radar lives on yet another site — here it sits on the same map</li>
-      <li>Unlike generic video viewers, adjacent-camera navigation and 6-split playback let you watch along a road</li>
+      <li>Share as an image: the current frame with the camera name, time and source</li>
+      <li>Share as a link: camera name, map location and app install links</li>
     </ul>
   </div>
 {% endcall %}
 
 {{ m.trust([
-  { icon: 'db', title: 'Data sources', items: ['National Police UTIC, MOLIT ITS — road CCTV', 'Seoul / Gyeonggi / Busan / Daegu / Jeju open APIs — municipal CCTV', 'Korea Meteorological Administration — rain and snow radar'] },
-  { icon: 'lock', title: 'Privacy', items: ["No account, no sign-in. Open the app and you're in", 'Location is used only for the "My location" button and the nearby-camera search, processed on the device', "Video is streamed via public open APIs and the app's own proxy — nothing is stored on your device", '<strong>Ads disclosure</strong>: the app is free to use and includes Google AdMob ads. The AdMob SDK sends your advertising ID and impression/click events to Google.'] },
+  { icon: 'db', title: 'Data sources', items: ['National Police UTIC, national ITS — road CCTV and incidents', 'Seoul / Gyeonggi / Busan / Daegu / Jeju open data — city CCTV', 'Korea Meteorological Administration — radar, snow depth and road surface'] },
+  { icon: 'lock', title: 'Privacy', items: ["No account, no sign-in. Open the app and you're in", 'Location is used only for the "My location" button and the nearby-camera search, processed on the device', 'Video is streamed from public sources — nothing is stored on your device', '<strong>Ads disclosure</strong>: the app is free to use and includes Google AdMob ads. The AdMob SDK sends your advertising ID and impression/click events to Google.'] },
   { icon: 'warn', title: 'Safety', text: 'For safety, please do not use this app while driving. Use it before departure, while parked, or have a passenger operate it.' }
 ]) }}
 
 {{ m.cta({ app: app, lang: 'en', title: 'Check the road before you go',
   lead: 'No sign-up — tap a marker and the live video starts.',
   playUrl: playUrl, appStoreUrl: app.appStoreUrl,
-  note: 'Free · Ad-supported · No in-app purchases · Android 8.0 or later · English / Korean' }) }}
+  note: 'Free · Ad-supported · No in-app purchases · Android 8.0 or later · iOS · English / Korean' }) }}
