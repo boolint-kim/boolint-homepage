@@ -169,6 +169,13 @@ homepage/
 
 - ⚠️ Search Console 은 **도메인 속성**(`sc-domain:boolint.com`)이라 서브도메인 오류도 "boolint.com 사이트" 메일로 온다. 2026-12-14 5xx 메일의 정체는 `http://wno.boolint.com:8080/docs/config/`(az2 시절 노출된 Tomcat 문서 — core 는 8080 을 127.0.0.1 에만 열어 Cloudflare 522). 홈페이지 문제 아님, 조치 불필요
 
+## 검색엔진 등록 (2026-12-17 확인)
+| 엔진 | 상태 |
+|---|---|
+| Google Search Console | 도메인 속성 `sc-domain:boolint.com`(서브도메인 포함). 28일 클릭 15(08-19) → 100(12-08), 11월 85클릭·2.88K 노출 — 클릭의 2/3 가 `/en/camlocation/`("korea cctv" 영어 검색) |
+| Bing Webmaster | 등록됨(boolint.com·boolint.tistory.com·apps.boolint.com). 3개월 5클릭·330노출. 지적: 메타 설명·제목이 짧음, IndexNow 미설정 |
+| 네이버 서치어드바이저 | **2026-12-17 등록** — 소유확인은 홈 `<head>` 메타 태그(`v2.njk`, `page.url == '/'` 일 때만). ⚠️ 파일 방식은 Pages 가 `.html` → 308 리다이렉트해서 쓰지 않는다. 사이트맵 `sitemap.xml` 제출 |
+
 ## 검증
 - 로컬: `npm run dev` → localhost:8080
 - 빌드: `npm run build` → `_site/` 확인 (60개 파일, ~0.3초). ⚠️ `_site/` 는 지운 파일이 남으므로 링크 검사는 `--output=<새 폴더>` 로 깨끗하게 빌드해서 할 것
