@@ -11,6 +11,8 @@
   <meta name="description" content="{{ description or i18n[lang or 'ko']['siteDescription'] }}">
   <link rel="canonical" href="{{ site.url }}{{ page.url }}">
   <meta name="theme-color" content="#0b1220">
+  {# 네이버 서치어드바이저 소유확인 (2026-12-17) — 지우면 소유확인이 풀린다. 파일 방식은 Pages 의 .html → 308 리다이렉트 때문에 쓰지 않는다 #}
+  {% if page.url == '/' %}<meta name="naver-site-verification" content="5863972de6f5c57350e2caf1ab87affa5a361e45" />{% endif %}
 
   {# Open Graph #}
   <meta property="og:type" content="website">
