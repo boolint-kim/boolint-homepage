@@ -163,9 +163,11 @@ homepage/
 |--------|------|------|
 | boolint.com | ✅ Cloudflare Pages | 홈페이지 (메인) |
 | www.boolint.com | ✅ Cloudflare Pages | → boolint.com 301 리다이렉트 |
-| campx.boolint.com | ✅ Cloudflare 프록시 | CCTV 프록시 (az2 Azure, Node.js + PM2) |
+| campx.boolint.com | ✅ Cloudflare 프록시 | CCTV 프록시 (core, PM2 `cctv_server` — 2026-11 az2 에서 이전) |
 | agemap-api.boolint-kim.workers.dev | ✅ Cloudflare Workers + KV | AgeMap API |
-| apps.boolint.com | ❌ 폐기 예정 | Google Sites → DNS 삭제 필요 |
+| apps.boolint.com | ⚠️ 폐기 예정, 아직 살아 있음 | Google Sites(CNAME `ghs.googlehosted.com`). app-ads.txt 는 **없다**(404 — Google Sites 는 txt 를 못 올린다). AdMob 은 Android=boolint.com, iOS=boolint9.blogspot.com 에서 읽는다(둘 다 200, 2026-12-17 확인) |
+
+- ⚠️ Search Console 은 **도메인 속성**(`sc-domain:boolint.com`)이라 서브도메인 오류도 "boolint.com 사이트" 메일로 온다. 2026-12-14 5xx 메일의 정체는 `http://wno.boolint.com:8080/docs/config/`(az2 시절 노출된 Tomcat 문서 — core 는 8080 을 127.0.0.1 에만 열어 Cloudflare 522). 홈페이지 문제 아님, 조치 불필요
 
 ## 검증
 - 로컬: `npm run dev` → localhost:8080
@@ -173,8 +175,8 @@ homepage/
 - 배포: git push → Cloudflare Pages 자동 배포
 
 ## 남은 작업
-- apps.boolint.com DNS CNAME 삭제 + Google Sites 삭제
-- NCP nginx 설정에서 boolint.com/www 서버 블록 제거
+- apps.boolint.com DNS CNAME 삭제 + Google Sites 삭제 — ⛔ **WeatherNo iOS 다음 버전 제출 뒤에**. 라이브 버전의 지원 URL(en-US·no)이 아직 `apps.boolint.com` 이다(`~/XcodeProjects/WeatherNo/CLAUDE.md` 맨 위). 앱 소스 참조는 0건(2026-12-17 grep)
+- (NCP nginx 의 boolint.com 블록 제거는 2026-11-30 NCP 서버 해지로 소멸)
 
 ## Git
 - git push 허용
