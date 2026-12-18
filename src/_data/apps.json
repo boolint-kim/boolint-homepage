@@ -277,8 +277,7 @@
     "platform": ["android"],
     "hasHelp": false,
     "koreaOnly": true,
-    "category": "realestate",
-    "hidden": true
+    "category": "realestate"
   },
   {
     "slug": "agemap",
