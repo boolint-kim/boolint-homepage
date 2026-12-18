@@ -501,6 +501,18 @@
     "hidden": true
   },
   {
+    "slug": "trail",
+    "packageName": "com.boolint.trail",
+    "name": { "ko": "숨은 길 지도", "en": "Trail" },
+    "description": { "ko": "걸은 길을 기록해 지도에 없는 등산로·산책로·지름길을 함께 그리는 지도", "en": "Record your walks and draw unmapped trails together" },
+    "icon": "/assets/images/trail/icon.png",
+    "iconReady": true,
+    "platform": ["android"],
+    "hasHelp": false,
+    "koreaOnly": true,
+    "category": "daily-tool"
+  },
+  {
     "slug": "trendvideo",
     "packageName": "com.boolint.trendvideo",
     "name": { "ko": "알고리즘 탈출", "en": "Korea Rising Videos" },

@@ -1,0 +1,146 @@
+---
+layout: layouts/v2.njk
+lang: ko
+title: "숨은 길 지도 — 등산로·산책로·지름길 GPS 기록"
+description: "걸은 길을 GPS 로 기록하고 이름 없이 올리면, 지도에 없는 뒷산 오솔길·공원 사잇길·동네 지름길이 모두의 지도에 선으로 쌓입니다. 출발·도착 쪽은 숨기고 올립니다."
+ogImage: /assets/images/trail/og.jpg
+---
+{# 앱 소개 — 핵심 5개 블록 + 하단 접힌 전체 기능. 문구는 ~/AndroidStudioProjectsData/Trail-오솔길/docs/store-listing.md(자세한 설명)와 맞춘다.
+   ⚠️ 스크린샷의 길은 전부 가상 데이터(불암산 비탈 합성 길) — 서버의 실제 길은 특정인의 산책 지점이 드러나 쓰지 않는다(2026-12-17 사용자 결정).
+   ⛔ "안전한 길" 로 읽히는 표현 금지 — 지도에 보이는 길은 누군가 걸었다는 기록일 뿐이다 #}
+{% import "v2/macros.njk" as m %}
+{% set app = apps | bySlug('trail') %}
+{% set playUrl = 'https://play.google.com/store/apps/details?id=' + app.packageName %}
+{% set shots = '/assets/images/trail/screenshots/' %}
+
+{{ m.appHero({
+  app: app, lang: 'ko',
+  category: '일상 도구', tags: ['Android', '무료'],
+  title: '숨은 길 지도',
+  lead: '지도에 없는 뒷산 오솔길, 공원 사잇길, 동네 지름길을 함께 그려 가는 지도입니다. 걸을 때 기록을 켜 두고, 다 걸은 뒤 올리면 그 길이 이름 없이 모두의 지도에 선으로 더해집니다.',
+  playUrl: playUrl,
+  facts: ['로그인·계정 없음', '화면을 꺼도 기록', '출발·도착 쪽은 숨기고 올림', '한국어'],
+  shots: [
+    { src: shots + '01_map.webp', w: 720, h: 1551 },
+    { src: shots + '03_rec.webp', w: 720, h: 1551 }
+  ]
+}) }}
+
+{{ m.facts([
+  { num: '3가지 선', label: '공식 등산로 · 사람들이 걸은 길 · 내 길' },
+  { num: '200 m', label: '출발·도착 쪽 기본 숨길 거리 · 0~1,000 m 조절' },
+  { num: '거리·시간', label: '길을 누르면 거리와 걸리는 시간' },
+  { num: 'CC BY 4.0', label: '사람들이 올린 길은 공개 라이선스' }
+]) }}
+
+{% call m.feat({ eyebrow: '모두의 지도', title: '지도에 없는 길,<br>사람들이 걸은 길',
+  shots: [
+    { src: shots + '01_map.webp', alt: '모두의 지도 — 공식 등산로(초록) 옆에 사람들이 걸은 길(주홍)이 선으로 보이는 화면', w: 720, h: 1551 },
+    { src: shots + '02_heat.webp', alt: '멀리서 본 지도 — 사람들이 많이 걸은 곳이 진하게 표시된 화면', w: 720, h: 1551 }
+  ] }) %}
+  <p>공식 등산로 옆에 사람들이 실제로 걸은 길이 선으로 보입니다. 여러 사람이 걸은 길이 겹칠수록 실제로 다니는 길이 또렷해집니다.</p>
+  <ul class="checks">
+    <li><strong>공식 등산로 · 사람들이 걸은 길 · 내 길</strong>을 색으로 구분</li>
+    <li>멀리서 보면 <strong>사람들이 많이 걸은 곳</strong>이 진하게</li>
+    <li>확대하면 그 자리의 길이 선으로 나타남</li>
+  </ul>
+{% endcall %}
+
+{% call m.feat({ eyebrow: '기록', title: '걸으면<br>길이 그려집니다', soft: true, flip: true,
+  shots: [ { src: shots + '03_rec.webp', alt: '기록 중 화면 — 내 위치를 따라가는 지도와 거리·시간', w: 720, h: 1551 } ] }) %}
+  <p>걸을 때 기록을 켜 두면 폰이 걸은 길을 그립니다. 화면을 끄고 주머니에 넣어도 기록됩니다.</p>
+  <ul class="checks">
+    <li>기록 중 지도가 <strong>내 위치를 따라가고</strong>, 거리와 시간을 크게</li>
+    <li>끝낼 때는 <strong>길게 눌러</strong></li>
+    <li><strong>홈 화면 위젯</strong>과 <strong>산행 알림</strong>으로 기록을 빠르게 시작</li>
+  </ul>
+{% endcall %}
+
+{% call m.feat({ eyebrow: '숨기고 올리기', title: '집 근처는<br>숨기고 올립니다',
+  shots: [ { src: shots + '04_trim.webp', alt: '올리기 전 화면 — 올라갈 길과 숨길 출발·도착 구간, 숨길 거리 슬라이더', w: 720, h: 1551 } ] }) %}
+  <p>기록은 폰에만 저장되고, "올리기"를 눌러야 서버로 갑니다. 집이나 차를 세운 곳이 드러나지 않도록 출발 쪽과 도착 쪽을 잘라 내고 올립니다.</p>
+  <ul class="checks">
+    <li>숨길 거리는 기본 <strong>200 m</strong>, 출발·도착 따로 <strong>0~1,000 m</strong></li>
+    <li>올라갈 부분과 숨길 부분을 <strong>지도에서 미리 확인</strong></li>
+    <li>이름·계정·전화번호를 받지 않고, <strong>걸은 시각도 보내지 않음</strong></li>
+  </ul>
+{% endcall %}
+
+{% call m.feat({ eyebrow: '길 정보', title: '이 길은<br>얼마나 걸릴까요', soft: true, flip: true,
+  shots: [ { src: shots + '05_sheet.webp', alt: '길을 누른 화면 — 거리와 걸리는 시간, 안 보기·숨기기·신고', w: 720, h: 1551 } ] }) %}
+  <p>지도의 선을 누르면 그 길의 거리와 걸리는 시간이 나옵니다. 문제가 있는 길은 그 자리에서 숨기거나 신고합니다.</p>
+  <ul class="checks">
+    <li><strong>거리 · 약 N분</strong>을 한눈에</li>
+    <li>이 길 안 보기, <strong>이 작성자의 길 모두 숨기기</strong></li>
+    <li>문제가 있는 길은 <strong>신고</strong></li>
+  </ul>
+{% endcall %}
+
+{% call m.feat({ eyebrow: '내 기록', title: '내가 걸은 길을<br>모아 봅니다',
+  shots: [ { src: shots + '06_mytracks.webp', alt: '내 기록 — 날짜별 걸은 길과 거리·시간, 올림 여부', w: 720, h: 1551 } ] }) %}
+  <p>기록한 길을 날짜별로 다시 봅니다. 나중에 올리거나, 올린 길을 언제든 지울 수 있습니다.</p>
+  <ul class="checks">
+    <li>기록마다 <strong>날짜·거리·시간</strong>과 올림 여부</li>
+    <li>"나중에 올리기"로 미뤄 두었다가 <strong>내 기록에서 올리기</strong></li>
+    <li>올린 길은 앱에서 <strong>언제든 지우기</strong></li>
+  </ul>
+{% endcall %}
+
+{% call m.more('모든 기능 보기', '지도 · 기록 · 올리기 · 이용 안내') %}
+  <div>
+    <h4>지도</h4>
+    <ul>
+      <li>공식 등산로와 사람들이 걸은 길, 내 길을 함께</li>
+      <li>저배율에서는 길이 모인 곳을 진하게, 확대하면 선으로</li>
+      <li>다크 모드에서는 지도도 야간 모드</li>
+    </ul>
+  </div>
+  <div>
+    <h4>기록</h4>
+    <ul>
+      <li>화면을 꺼도 "기록 중" 알림이 떠 있는 동안 기록</li>
+      <li>홈 화면 위젯, 산행 알림(매일 정한 시각 또는 N시간 뒤)</li>
+      <li>중간에 끊긴 구간이 있으면 가장 긴 구간만 올림</li>
+    </ul>
+  </div>
+  <div>
+    <h4>올리기와 지우기</h4>
+    <ul>
+      <li>출발·도착 쪽 숨길 거리 0~1,000 m(기본 200 m)</li>
+      <li>올린 길은 앱에서 언제든 지우기</li>
+      <li>사람들이 올린 길은 CC BY 4.0 라이선스로 공개</li>
+    </ul>
+  </div>
+  <div>
+    <h4>이용 안내</h4>
+    <ul>
+      <li>사유지, 출입금지 구역, 국립공원의 비법정 탐방로는 올리지 마세요</li>
+      <li>문제가 있는 길은 길을 눌러 신고하거나 숨길 수 있습니다</li>
+    </ul>
+  </div>
+{% endcall %}
+
+{{ m.trust([
+  { icon: 'lock', title: '프라이버시', items: [
+    '로그인·계정이 없습니다. 이름·전화번호를 받지 않습니다',
+    '기록은 폰에만 저장되고, 올리기를 눌러야 서버로 갑니다. 걸은 시각은 보내지 않습니다',
+    '출발 쪽과 도착 쪽은 잘라 내고 올립니다(기본 200 m)',
+    '<strong>광고 고지</strong>: 지도 화면 아래에 Google AdMob 광고가 나옵니다. 광고에 쓰이는 정보는 올리는 길과 함께 보내지 않습니다',
+    '<a href="/trail/privacy/">개인정보처리방침</a> · <a href="/trail/terms/">이용약관</a>'
+  ] },
+  { icon: 'warn', title: '안전 안내', items: [
+    '지도에 보이는 길은 누군가 걸었다는 기록일 뿐, <strong>안전한 길이라는 뜻이 아닙니다</strong>',
+    '날씨와 길 상태를 직접 확인하세요',
+    '사유지·출입금지 구역·국립공원의 비법정 탐방로는 올리지 마세요'
+  ] },
+  { icon: 'db', title: '지도와 데이터', items: [
+    '지도: NAVER Corp.',
+    '사람들이 올린 길: CC BY 4.0',
+    '이 페이지의 화면 속 길은 예시로 만든 가상 데이터입니다'
+  ] }
+]) }}
+
+{{ m.cta({ app: app, lang: 'ko', title: '다음 산책길을 지도에 그려 보세요',
+  lead: '로그인 없이, 기록을 켜고 걷기만 하면 됩니다.',
+  playUrl: playUrl,
+  note: '무료 · 광고 포함 · Android · 한국어' }) }}

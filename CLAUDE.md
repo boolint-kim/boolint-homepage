@@ -13,7 +13,7 @@
 
 ## 앱 노출 정책
 
-쇼츠 → 홈페이지 진입을 가정한 첫인상 집중 전략. **노출 25개(ko 24 + 영문 전용 1) + hidden 14개 = 39개**.
+쇼츠 → 홈페이지 진입을 가정한 첫인상 집중 전략. **노출 26개(ko 25 + 영문 전용 1) + hidden 14개 = 40개**.
 
 ### 카테고리 (4개)
 
@@ -21,14 +21,14 @@
 |---|---|---|---|
 | `weather-road` | 날씨·도로 라이브 | Weather & Road Live | 6 / 7 |
 | `realestate` | 부동산·세금 | (영어 홈 제외) | 12 / 0 |
-| `daily-tool` | 일상 도구·만들기 | Daily Tools & Maker | 4 / 3 |
+| `daily-tool` | 일상 도구·만들기 | Daily Tools & Maker | 5 / 3 |
 | `learning` | 학습·교양 | Learning & Knowledge | 2 / 2 |
 
 ### 노출 앱 (apps.json 배열 순서 = 홈 표시 순서)
 
 **weather-road**: satpic, camlocation, myweather, weathertw, **weatherus**(영어 홈만), myweathertw, finedustmap
 **realestate** (12): mysalary, transtax, acqtax, gifttax, propertytax, junsewolse, realestatecal, seoullife, busanlife, apttradechart, officetradechart, imjang(임장비서, 2026-12-18 추가)
-**daily-tool** (4): agemap, snapatlas, iconmixer, trendvideo(알고리즘 탈출, 한국 홈만 — koreaOnly)
+**daily-tool** (5): agemap, snapatlas, iconmixer, trail(숨은 길 지도, 한국 홈만 — 2026-12-18 추가), trendvideo(알고리즘 탈출, 한국 홈만 — koreaOnly)
 **learning** (2): universedaily, englishnumber
 
 - **weatherus(Weather Radar USA)는 영문 전용 앱** — 한국어 페이지가 없어 `showInKorean: false` 로 한국 홈에서만 뺐다(hidden 이 아니다. hidden 은 영어 홈까지 막는다).
@@ -98,7 +98,7 @@
 ```
 
 ### 랜딩 페이지 깊이
-- **풀랜딩**(히어로 + 숫자 띠 + 기능 행 3~5 + 접힌 전체 기능 + 신뢰 + CTA): imjang, satpic, camlocation, myweather, agemap, snapatlas, universedaily, acqtax, officetradechart, weathertw, weatherus, propertytax, realestatecal, transtax, seoullife, busanlife, junsewolse, englishnumber, mysalary, gifttax, iconmixer, trendvideo(2026-12-18 `알고리즘 탈출` 로 개명·채널 탭 반영 — 스크린샷은 목업 데이터 촬영본이라 실을 수 있다. 실제 유튜브 썸네일은 넣지 말 것)
+- **풀랜딩**(히어로 + 숫자 띠 + 기능 행 3~5 + 접힌 전체 기능 + 신뢰 + CTA): imjang, trail(화면 속 길은 가상 데이터 — 실제 길은 쓰지 말 것), satpic, camlocation, myweather, agemap, snapatlas, universedaily, acqtax, officetradechart, weathertw, weatherus, propertytax, realestatecal, transtax, seoullife, busanlife, junsewolse, englishnumber, mysalary, gifttax, iconmixer, trendvideo(2026-12-18 `알고리즘 탈출` 로 개명·채널 탭 반영 — 스크린샷은 목업 데이터 촬영본이라 실을 수 있다. 실제 유튜브 썸네일은 넣지 말 것)
 - **글 전용**(스크린샷 없음 — plain 히어로 + 3단 카드): apttradechart, aptrentchart(hidden)
 - **stub**(plain 히어로 + CTA): myweathertw, finedustmap, weatherno(hidden). 원고가 생기면 풀랜딩으로.
 
