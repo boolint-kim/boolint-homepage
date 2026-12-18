@@ -268,6 +268,19 @@
     "category": "realestate"
   },
   {
+    "slug": "imjang",
+    "packageName": "com.boolint.imjang",
+    "name": { "ko": "임장비서", "en": "Imjang" },
+    "description": { "ko": "걸으면 둘러본 단지·사진·실거래가가 저절로 정리되는 임장 기록", "en": "Auto-logged apartment site visits with photos and trade prices" },
+    "icon": "/assets/images/imjang/icon.png",
+    "iconReady": true,
+    "platform": ["android"],
+    "hasHelp": false,
+    "koreaOnly": true,
+    "category": "realestate",
+    "hidden": true
+  },
+  {
     "slug": "agemap",
     "packageName": "com.boolint.agemap",
     "name": { "ko": "에이지맵", "en": "AgeMap" },
