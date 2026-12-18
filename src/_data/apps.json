@@ -503,8 +503,8 @@
   {
     "slug": "trendvideo",
     "packageName": "com.boolint.trendvideo",
-    "name": { "ko": "뜨는영상", "en": "Korea Rising Videos" },
-    "description": { "ko": "쇼츠 피드가 바닥났을 때, 다들 보는데 내 피드엔 안 뜬 영상", "en": "Korea's YouTube by category, so you can spot what you haven't seen" },
+    "name": { "ko": "알고리즘 탈출", "en": "Korea Rising Videos" },
+    "description": { "ko": "내 피드 밖의 채널과 다들 보는 쇼츠를 주제별로 찾기", "en": "Korea's YouTube by category, so you can spot what you haven't seen" },
     "icon": "/assets/images/trendvideo/icon.png",
     "iconReady": true,
     "preview": "/assets/images/trendvideo/preview.webp",

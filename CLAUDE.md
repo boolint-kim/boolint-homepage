@@ -28,7 +28,7 @@
 
 **weather-road**: satpic, camlocation, myweather, weathertw, **weatherus**(영어 홈만), myweathertw, finedustmap
 **realestate** (12): mysalary, transtax, acqtax, gifttax, propertytax, junsewolse, realestatecal, seoullife, busanlife, apttradechart, officetradechart, imjang(임장비서, 2026-12-18 추가)
-**daily-tool** (4): agemap, snapatlas, iconmixer, trendvideo(한국 홈만 — koreaOnly)
+**daily-tool** (4): agemap, snapatlas, iconmixer, trendvideo(알고리즘 탈출, 한국 홈만 — koreaOnly)
 **learning** (2): universedaily, englishnumber
 
 - **weatherus(Weather Radar USA)는 영문 전용 앱** — 한국어 페이지가 없어 `showInKorean: false` 로 한국 홈에서만 뺐다(hidden 이 아니다. hidden 은 영어 홈까지 막는다).
@@ -98,8 +98,8 @@
 ```
 
 ### 랜딩 페이지 깊이
-- **풀랜딩**(히어로 + 숫자 띠 + 기능 행 3~5 + 접힌 전체 기능 + 신뢰 + CTA): imjang, satpic, camlocation, myweather, agemap, snapatlas, universedaily, acqtax, officetradechart, weathertw, weatherus, propertytax, realestatecal, transtax, seoullife, busanlife, junsewolse, englishnumber, mysalary, gifttax, iconmixer
-- **글 전용**(스크린샷 없음 — plain 히어로 + 3단 카드): apttradechart, aptrentchart(hidden), trendvideo(Play 스크린샷이 목업이라 싣지 않음)
+- **풀랜딩**(히어로 + 숫자 띠 + 기능 행 3~5 + 접힌 전체 기능 + 신뢰 + CTA): imjang, satpic, camlocation, myweather, agemap, snapatlas, universedaily, acqtax, officetradechart, weathertw, weatherus, propertytax, realestatecal, transtax, seoullife, busanlife, junsewolse, englishnumber, mysalary, gifttax, iconmixer, trendvideo(2026-12-18 `알고리즘 탈출` 로 개명·채널 탭 반영 — 스크린샷은 목업 데이터 촬영본이라 실을 수 있다. 실제 유튜브 썸네일은 넣지 말 것)
+- **글 전용**(스크린샷 없음 — plain 히어로 + 3단 카드): apttradechart, aptrentchart(hidden)
 - **stub**(plain 히어로 + CTA): myweathertw, finedustmap, weatherno(hidden). 원고가 생기면 풀랜딩으로.
 
 ## 디렉토리 구조
