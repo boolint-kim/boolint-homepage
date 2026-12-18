@@ -259,22 +259,25 @@ button { font: inherit; }
 .tile--large .tile__text { max-width: 52%; }
 .tile--large .tile__shot { right: clamp(16px, 5%, 48px); top: 11%; width: min(40%, 250px); }
 .tile--large:hover .tile__shot { transform: translateY(-10px); }
-.tile:not(.tile--large) .tile__shot { left: 50%; top: 56%; width: min(66%, 220px); transform: translateX(-50%); }
-.tile:not(.tile--large):hover .tile__shot { transform: translate(-50%, -10px); }
+/* 작은 타일: 폰을 고정 위치(top 56%)가 아니라 설명 바로 아래에 흐름으로 둔다 — 설명이 짧으면 빈 공간이 크게 남았다.
+   타일 높이를 고정하고 넘치는 폰 아래쪽은 overflow 로 잘린다 */
+.tile:not(.tile--large) { height: 400px; }
+.tile:not(.tile--large) .tile__shot { position: relative; flex-shrink: 0; align-self: center; margin-top: 1.5rem; width: min(66%, 220px); }
+.tile:not(.tile--large):hover .tile__shot { transform: translateY(-10px); }
 /* 4열(≥1100)의 작은 타일은 이름 칸이 좁다 → 아이콘을 위로 올려 이름이 타일 폭을 다 쓰게 한다
    (영문 이름 "UniverseDaily" 가 단어 중간에서 끊기던 문제) */
 @media (min-width: 1100px) {
   .tile:not(.tile--large) .tile__head { flex-direction: column; align-items: flex-start; gap: .75rem; }
   /* 머리가 높아진 만큼 타일을 늘리고, 설명은 2줄까지만 (스크린샷과 겹치지 않게) */
-  .tile:not(.tile--large) { min-height: 440px; }
+  .tile:not(.tile--large) { height: 440px; }
   .tile:not(.tile--large) .tile__desc {
     display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden;
   }
 }
 @media (max-width: 639px) {
   .tile--large .tile__text { max-width: none; }
-  .tile--large .tile__shot { left: 50%; right: auto; top: 56%; width: min(66%, 220px); transform: translateX(-50%); }
-  .tile--large:hover .tile__shot { transform: translate(-50%, -10px); }
+  .tile--large { height: 420px; }
+  .tile--large .tile__shot { position: relative; right: auto; top: auto; flex-shrink: 0; align-self: center; margin-top: 1.5rem; width: min(66%, 220px); }
   .tile--large .tile__cta { display: none; }
 }
 /* 타일 틴트 */
