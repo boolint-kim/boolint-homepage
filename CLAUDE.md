@@ -193,7 +193,7 @@ homepage/
 - ✅ 2026-12-17 검색 유입 정비 — 네이버 서치어드바이저 등록(홈 메타 태그)·사이트맵 제출, 기본 설명만 나가던 22쪽(홈 한·영 제목 포함) meta description, **camlocation 한·영 전면 갱신**(실시간 HLS·적설·노면·돌발·FAQ, 스크린샷 `screenshots/{ko,en}/` = 스토어 원본에서 광고 띠 자름), 두 쪽 Google 색인 요청. ⏭ **1월 초 Search Console 월간 보고서로 효과 확인** → 오르면 SatPic·MyWeather 영어 페이지에 같은 방식(클릭의 2/3 가 `/en/camlocation/` 이었다)
 - ✅ 2026-10-15 v2 전면 재설계 (redesign 브랜치) — 홈·모든 앱 소개·도움말·privacy·404·/trend/ 가 v2, 옛 레이아웃·CSS 삭제. 정본 `docs/REDESIGN_V2_SPEC.md`
 - ✅ 2026-10-01 체코어 개인정보처리방침 추가 — `/cs/privacy/`. es 와 같은 구조(한 페이지뿐인 로케일, 홈 링크는 영어 홈,
-  `i18n.json` 의 `cs` 는 7개 키만). WeatherCz(Radar srážek) 출처 시트가 직접 링크한다. 번역은 Claude — 원어민 검토 전.
+  `i18n.json` 의 `cs` 는 7개 키만). WeatherCz(Radar srážek, 2026-12-21 폐기 — 페이지는 다른 언어판과 같은 방침이라 유지) 출처 시트가 직접 링크하던 곳. 번역은 Claude — 원어민 검토 전.
   ⚠️ 이제 **ko·en·es·cs 네 판**이 같은 방침이다. **한 판만 고치지 말 것**
 - ✅ 2026-09-12 스페인어 개인정보처리방침 추가 — `/es/privacy/` 한 페이지뿐인 로케일.
   WeatherEs(El tiempo Radar) 앱이 법적 고지에서 직접 링크로 들어오는 자리다.
