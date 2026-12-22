@@ -1,0 +1,154 @@
+---
+layout: layouts/v2.njk
+lang: ko
+title: "중개수수료 계산기 — 매매·전세·월세 복비 바로 계산"
+description: "부동산 중개수수료(중개보수, 복비)를 웹에서 바로 계산합니다. 매매·전세·월세 금액만 넣으면 법정 상한요율과 한도액을 적용하고, 월세 환산과 부가세 10% 포함 금액까지 보여 줍니다."
+pageCss: /assets/css/calc.css?v=20261222a
+pageJs: /assets/js/calc-brokerage.js?v=20261222a
+---
+{# 동작하는 웹 계산기. 계산은 calc.boolint.com/brokerage.js(정본 ~/server/calc-kr) — 요율은 거기서 고친다.
+   아래 요율표의 숫자는 검색엔진이 읽을 사본이고, 화면에서는 calc-brokerage.js 가 엔진 값으로 덮어쓴다(data-rate = RATES 줄 번호) #}
+{% import "v2/macros.njk" as m %}
+{% set app = apps | bySlug('realestatecal') %}
+{% set playUrl = 'https://play.google.com/store/apps/details?id=' + app.packageName + '&referrer=utm_source%3Dboolint%26utm_medium%3Dwebcalc' %}
+
+<script src="https://calc.boolint.com/brokerage.js" defer></script>
+
+<section class="calc-hero dark">
+  <div class="wrap">
+    <a href="/realestatecal/" class="back">← 중개보수 앱 소개</a>
+    <h1>중개수수료 계산기</h1>
+    <p class="lead">매매·전세·월세 금액을 넣으면 법정 상한 중개보수(복비)를 바로 계산합니다. 입력한 금액은 서버로 보내지 않습니다.</p>
+  </div>
+</section>
+
+<section class="calc" aria-label="중개보수 계산기">
+  <div class="wrap">
+    <div class="calc__card">
+      <form class="calc__form" id="calc-form" autocomplete="off">
+        <p class="calc__error" id="calc-error" hidden>계산 파일을 불러오지 못했습니다. 네트워크를 확인하고 새로고침해 주세요.</p>
+        <noscript><p class="calc__error">계산하려면 자바스크립트를 켜 주세요. 요율표는 아래에서 볼 수 있습니다.</p></noscript>
+        <fieldset>
+          <legend>물건</legend>
+          <div class="seg">
+            <label><input type="radio" name="object" value="house" checked><span>주택</span></label>
+            <label><input type="radio" name="object" value="office"><span>오피스텔</span></label>
+            <label><input type="radio" name="object" value="etc"><span>토지·상가</span></label>
+          </div>
+          <p class="calc__hint" id="office-hint" style="margin-top:.5rem" hidden>주거용 오피스텔(전용 85제곱미터 이하, 전용 입식부엌·화장실·목욕시설) 요율입니다. 아니면 토지·상가를 고르세요.</p>
+        </fieldset>
+        <fieldset>
+          <legend>거래</legend>
+          <div class="seg">
+            <label><input type="radio" name="trade" value="sale" checked><span>매매</span></label>
+            <label><input type="radio" name="trade" value="jeonse"><span>전세</span></label>
+            <label><input type="radio" name="trade" value="wolse"><span>월세</span></label>
+          </div>
+        </fieldset>
+        <div class="calc__field">
+          <label class="calc__label" for="price" id="price-label">매매가</label>
+          <div class="calc__input"><input id="price" name="price" inputmode="numeric" enterkeyhint="done" placeholder="예: 90,000" data-max="8"><span class="calc__unit">만 원</span></div>
+          <p class="calc__read" id="price-read"></p>
+        </div>
+        <div class="calc__field" id="rent-field" hidden>
+          <label class="calc__label" for="rent">월세</label>
+          <div class="calc__input"><input id="rent" name="rent" inputmode="numeric" enterkeyhint="done" placeholder="예: 50" data-max="6"><span class="calc__unit">만 원</span></div>
+          <p class="calc__read" id="rent-read"></p>
+        </div>
+        <fieldset style="margin-bottom:0">
+          <legend>부가세</legend>
+          <div class="seg">
+            <label><input type="radio" name="vat" value="10" checked><span>10% 포함해서 보기</span></label>
+            <label><input type="radio" name="vat" value="0"><span>빼고 보기</span></label>
+          </div>
+        </fieldset>
+      </form>
+
+      <div class="calc__result">
+        <div aria-live="polite">
+          <p class="calc__cap">중개보수 상한</p>
+          <p class="calc__fee" id="r-fee">0원</p>
+          <p class="calc__say" id="r-say">금액을 넣으면 바로 계산됩니다.</p>
+        </div>
+        <dl class="calc__rows">
+          <div id="r-convert-row" hidden><dt>환산보증금</dt><dd id="r-convert">-</dd></div>
+          <div><dt>적용 구간</dt><dd id="r-range">-</dd></div>
+          <div><dt>상한요율</dt><dd id="r-rate">-</dd></div>
+          <div><dt>한도액</dt><dd id="r-limit">-</dd></div>
+          <div id="r-vat-row"><dt>부가세 10%</dt><dd id="r-vat">-</dd></div>
+          <div class="is-total" id="r-total-row"><dt>부가세 포함 합계</dt><dd id="r-total">-</dd></div>
+        </dl>
+        <button type="button" class="btn btn--primary calc__copy" id="r-copy" disabled>결과 복사</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% macro row(i, range, rate, limit) %}<tr data-rate="{{ i }}"><td>{{ range }}</td><td>{{ rate }}</td><td>{{ limit }}</td></tr>{% endmacro %}
+<section class="section">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">요율표</p>
+      <h2>중개보수 상한요율표</h2>
+      <p>2021년 10월 19일부터 적용 중인 요율입니다. 위에 금액을 넣으면 해당하는 줄에 색이 들어옵니다.</p>
+    </div>
+    <div class="rates">
+      <table>
+        <caption>주택 매매</caption>
+        <thead><tr><th scope="col">거래금액</th><th scope="col">상한요율</th><th scope="col">한도액</th></tr></thead>
+        <tbody>
+          {{ row(0, '5,000만 원 미만', '0.6%', '25만 원') }}
+          {{ row(1, '5,000만 원 이상 ~ 2억 원 미만', '0.5%', '80만 원') }}
+          {{ row(2, '2억 원 이상 ~ 9억 원 미만', '0.4%', '없음') }}
+          {{ row(3, '9억 원 이상 ~ 12억 원 미만', '0.5%', '없음') }}
+          {{ row(4, '12억 원 이상 ~ 15억 원 미만', '0.6%', '없음') }}
+          {{ row(5, '15억 원 이상', '0.7%', '없음') }}
+        </tbody>
+      </table>
+      <table>
+        <caption>주택 전세·월세</caption>
+        <thead><tr><th scope="col">보증금(월세는 환산액)</th><th scope="col">상한요율</th><th scope="col">한도액</th></tr></thead>
+        <tbody>
+          {{ row(6, '5,000만 원 미만', '0.5%', '20만 원') }}
+          {{ row(7, '5,000만 원 이상 ~ 1억 원 미만', '0.4%', '30만 원') }}
+          {{ row(8, '1억 원 이상 ~ 6억 원 미만', '0.3%', '없음') }}
+          {{ row(9, '6억 원 이상 ~ 12억 원 미만', '0.4%', '없음') }}
+          {{ row(10, '12억 원 이상 ~ 15억 원 미만', '0.5%', '없음') }}
+          {{ row(11, '15억 원 이상', '0.6%', '없음') }}
+        </tbody>
+      </table>
+      <table>
+        <caption>오피스텔·토지·상가</caption>
+        <thead><tr><th scope="col">물건과 거래</th><th scope="col">상한요율</th><th scope="col">한도액</th></tr></thead>
+        <tbody>
+          {{ row(12, '주거용 오피스텔 매매', '0.5%', '없음') }}
+          {{ row(13, '주거용 오피스텔 임대차', '0.4%', '없음') }}
+          {{ row(14, '그 외(토지·상가 등) 매매', '0.9%', '없음') }}
+          {{ row(15, '그 외(토지·상가 등) 임대차', '0.9%', '없음') }}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section section--soft">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">자주 묻는 것</p>
+      <h2>계산 전에 알아 두세요</h2>
+    </div>
+    <div class="qa">
+      <div><h3>월세 중개수수료는 어떻게 계산하나요?</h3><p>보증금에 월세의 100배를 더한 환산보증금으로 계산합니다. 이 금액이 5,000만 원보다 적으면 월세의 70배로 다시 계산합니다. 보증금 1,000만 원에 월세 50만 원이면 환산보증금은 6,000만 원, 상한은 24만 원입니다.</p></div>
+      <div><h3>9억 원 아파트를 사면 얼마인가요?</h3><p>9억 원부터 0.5% 구간입니다. 상한은 450만 원이고, 부가세 10%를 더하면 495만 원입니다.</p></div>
+      <div><h3>상한 금액을 그대로 내야 하나요?</h3><p>아닙니다. 상한은 받을 수 있는 가장 큰 금액입니다. 실제 금액은 그 안에서 중개사와 협의해 정합니다. 계약서를 쓰기 전에 정하는 것이 좋습니다.</p></div>
+      <div><h3>파는 사람과 사는 사람이 나눠 내나요?</h3><p>나누지 않습니다. 양쪽이 각자 자기 중개사에게 냅니다. 이 계산기의 금액은 한쪽이 내는 금액입니다.</p></div>
+      <div><h3>부가세는 꼭 내야 하나요?</h3><p>중개사무소가 일반과세자이면 중개보수에 부가세 10%가 더해집니다. 과세 유형은 사업자등록증에서 볼 수 있습니다.</p></div>
+      <div><h3>분양권은 어떤 금액을 넣나요?</h3><p>분양가 전체가 아닙니다. 지금까지 낸 계약금과 중도금에 프리미엄을 더한 금액을 매매가에 넣으세요.</p></div>
+    </div>
+    <p class="calc__hint" style="margin-top:2.5rem">계산 결과는 참고용입니다. 원룸 등은 건축물대장에 적힌 용도에 따라 요율이 다를 수 있습니다. 정확한 금액은 공인중개사와 해당 시·도의 요율표에서 확인하세요. 이 계산기는 정부기관이 운영하지 않습니다.</p>
+  </div>
+</section>
+
+{{ m.cta({ app: app, lang: 'ko', title: '협의한 요율로도<br>계산해 보세요',
+  lead: '앱에서는 협의한 요율을 직접 넣어 계산할 수 있습니다. 회원가입 없이 바로 씁니다.',
+  playUrl: playUrl, appStoreUrl: app.appStoreUrl, note: '무료 · 광고 포함 · 인앱 결제 없음' }) }}

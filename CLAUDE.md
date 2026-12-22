@@ -142,7 +142,7 @@ homepage/
 - 폰트: Pretendard Variable (jsdelivr CDN, 동적 서브셋)
 - 클래스 카탈로그는 구현서 §3. 스크린샷은 베젤이 박혀 있어 CSS 프레임 없이 `drop-shadow` 만
 - CSS 를 고치면 `v2.njk` 의 `?v=` 를 올린다 (캐시 1시간, immutable 금지)
-- 프레임워크 없음, JS 없음 (/trend/ 만 예외)
+- 프레임워크 없음, JS 없음 (/trend/ 와 웹 계산기만 예외)
 
 ## Cloudflare Pages 배포 설정
 - Build command: `npx @11ty/eleventy`
@@ -189,6 +189,7 @@ homepage/
 - git push 허용
 
 ## 완료된 작업
+- ✅ 2026-12-22 **웹 계산기 1호** `/realestatecal/calculator/`(중개보수) — 앱 소개 옆의 동작하는 계산기. 화면 `assets/js/calc-brokerage.js`·공용 스타일 `assets/css/calc.css`(다음 세목도 이걸 쓴다), **계산은 `https://calc.boolint.com/brokerage.js`**(정본 `~/server/calc-kr`, 앱과 패리티 — 요율은 거기서 고친다). 요율표 HTML 숫자는 검색엔진용 사본이고 화면에선 엔진 값으로 덮어쓴다 → 요율이 바뀌면 HTML 도 같이. 결과 링크의 값은 `#` 뒤(서버로 안 감). Play 링크에 `utm_medium=webcalc` — Play Console 획득 보고서로 효과를 본다
 - ✅ 2026-12-18 새 앱 페이지 둘 — `/imjang/`(임장비서, 부동산·세금) · `/trail/`(숨은 길 지도, 일상 도구), trendvideo 를 `알고리즘 탈출` 로 개명·채널 탭 풀랜딩(화면은 목업 데이터 그대로 두기로 사용자 결정, 카드 갤러리 안 만듦), 홈 작은 타일 폰 이미지를 설명 바로 아래 흐름 배치로(`v2.css?v=20261218a`)
 - ✅ 2026-12-17 검색 유입 정비 — 네이버 서치어드바이저 등록(홈 메타 태그)·사이트맵 제출, 기본 설명만 나가던 22쪽(홈 한·영 제목 포함) meta description, **camlocation 한·영 전면 갱신**(실시간 HLS·적설·노면·돌발·FAQ, 스크린샷 `screenshots/{ko,en}/` = 스토어 원본에서 광고 띠 자름), 두 쪽 Google 색인 요청. ⏭ **1월 초 Search Console 월간 보고서로 효과 확인** → 오르면 SatPic·MyWeather 영어 페이지에 같은 방식(클릭의 2/3 가 `/en/camlocation/` 이었다)
 - ✅ 2026-10-15 v2 전면 재설계 (redesign 브랜치) — 홈·모든 앱 소개·도움말·privacy·404·/trend/ 가 v2, 옛 레이아웃·CSS 삭제. 정본 `docs/REDESIGN_V2_SPEC.md`
