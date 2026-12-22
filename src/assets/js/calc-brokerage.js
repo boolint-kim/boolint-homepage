@@ -41,6 +41,12 @@
     td[2].textContent = limitText(r);
   });
 
+  // 입력칸 아래 줄 — 비어 있으면 단위 안내, 넣으면 읽어 준 금액
+  function read(id, v, hint) {
+    $(id).textContent = manText(v) || hint;
+    $(id).classList.toggle('is-hint', !v);
+  }
+
   let copyText = '';
   function render() {
     const o = form.object.value, t = form.trade.value, vat = form.vat.value === '10';
@@ -49,14 +55,15 @@
     $('price-label').textContent = PRICE_NAME[t];
     $('rent-field').hidden = !rentOn;
     $('office-hint').hidden = o !== 'office';
-    $('price-read').textContent = manText(p1);
-    $('rent-read').textContent = manText(p2);
+    read('price-read', p1, '만 원 단위로 넣으세요. 9억 원이면 90,000');
+    read('rent-read', p2, '만 원 단위로 넣으세요. 50만 원이면 50');
 
     const ok = p1 + p2 > 0;
     const r = ok ? B.item(OBJECT[o], TRADE[t], p1, p2) : null;
     const fee = ok ? B.fee(OBJECT[o], TRADE[t], p1, p2) : 0;
     rows.forEach(tr => tr.classList.toggle('is-on', !!r && B.RATES[+tr.dataset.rate] === r));
     $('r-fee').textContent = won(fee);
+    $('r-fee').classList.toggle('is-empty', !ok);
     $('r-copy').disabled = !ok;
     $('r-convert-row').hidden = !(ok && rentOn);
     $('r-vat-row').hidden = $('r-total-row').hidden = !vat;

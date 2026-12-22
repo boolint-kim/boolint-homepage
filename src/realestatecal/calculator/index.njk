@@ -3,8 +3,8 @@ layout: layouts/v2.njk
 lang: ko
 title: "중개수수료 계산기 — 매매·전세·월세 복비 바로 계산"
 description: "부동산 중개수수료(중개보수, 복비)를 웹에서 바로 계산합니다. 매매·전세·월세 금액만 넣으면 법정 상한요율과 한도액을 적용하고, 월세 환산과 부가세 10% 포함 금액까지 보여 줍니다."
-pageCss: /assets/css/calc.css?v=20261222a
-pageJs: /assets/js/calc-brokerage.js?v=20261222a
+pageCss: /assets/css/calc.css?v=20261222b
+pageJs: /assets/js/calc-brokerage.js?v=20261222b
 ---
 {# 동작하는 웹 계산기. 계산은 calc.boolint.com/brokerage.js(정본 ~/server/calc-kr) — 요율은 거기서 고친다.
    아래 요율표의 숫자는 검색엔진이 읽을 사본이고, 화면에서는 calc-brokerage.js 가 엔진 값으로 덮어쓴다(data-rate = RATES 줄 번호) #}
@@ -48,12 +48,12 @@ pageJs: /assets/js/calc-brokerage.js?v=20261222a
         <div class="calc__field">
           <label class="calc__label" for="price" id="price-label">매매가</label>
           <div class="calc__input"><input id="price" name="price" inputmode="numeric" enterkeyhint="done" placeholder="예: 90,000" data-max="8"><span class="calc__unit">만 원</span></div>
-          <p class="calc__read" id="price-read"></p>
+          <p class="calc__read is-hint" id="price-read">만 원 단위로 넣으세요. 9억 원이면 90,000</p>
         </div>
         <div class="calc__field" id="rent-field" hidden>
           <label class="calc__label" for="rent">월세</label>
           <div class="calc__input"><input id="rent" name="rent" inputmode="numeric" enterkeyhint="done" placeholder="예: 50" data-max="6"><span class="calc__unit">만 원</span></div>
-          <p class="calc__read" id="rent-read"></p>
+          <p class="calc__read is-hint" id="rent-read">만 원 단위로 넣으세요. 50만 원이면 50</p>
         </div>
         <fieldset style="margin-bottom:0">
           <legend>부가세</legend>
@@ -67,7 +67,7 @@ pageJs: /assets/js/calc-brokerage.js?v=20261222a
       <div class="calc__result">
         <div aria-live="polite">
           <p class="calc__cap">중개보수 상한</p>
-          <p class="calc__fee" id="r-fee">0원</p>
+          <p class="calc__fee is-empty" id="r-fee">0원</p>
           <p class="calc__say" id="r-say">금액을 넣으면 바로 계산됩니다.</p>
         </div>
         <dl class="calc__rows">
