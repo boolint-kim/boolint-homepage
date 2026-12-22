@@ -155,6 +155,7 @@ homepage/
 - 고정 파일명(예: `components.css`)에 `immutable` 캐시 절대 사용 금지 → CSS/JS 변경이 반영되지 않음
 - `immutable`은 파일명에 해시가 포함된 경우(예: `app.a3f2b1.css`)에만 사용
 - 현재 설정: `max-age=3600` (1시간)
+- ⚠️ **배포 직후 새 `?v=` 주소를 부르면 옛 파일이 그 주소로 1시간 캐시될 수 있다**(2026-12-22 실제로 겪음 — 엣지마다 전파 시점이 달라 HTML 은 새것, CSS 는 옛것). 배포 확인은 `?p=<무작위>` 로 먼저 보고, 연속으로 새 파일이 나온 뒤 `?v=` 를 본다. 이미 걸렸으면 `?v=` 를 한 번 더 올린다
 - ⚠️ **Cloudflare 이메일 난독화가 켜져 있다** — 라이브 HTML 에서 `mailto:`·이메일 주소가 `/cdn-cgi/l/email-protection#…` 로 바뀌어 나간다(브라우저에선 정상). curl 로 배포 확인할 때 이메일 문자열로 grep 하면 0 이 나오니 **주변 텍스트(예 '문의: ')로 확인**할 것(2026-11-05 푸터 문의 링크 추가 때 10분을 허비함). pages.dev 미리보기 URL 은 난독화가 없다
 
 ## 도메인 현황
@@ -189,7 +190,7 @@ homepage/
 - git push 허용
 
 ## 완료된 작업
-- ✅ 2026-12-22 **웹 계산기 1호** `/realestatecal/calculator/`(중개보수) — 앱 소개 옆의 동작하는 계산기. 화면 `assets/js/calc-brokerage.js`·공용 스타일 `assets/css/calc.css`(다음 세목도 이걸 쓴다), **계산은 `https://calc.boolint.com/brokerage.js`**(정본 `~/server/calc-kr`, 앱과 패리티 — 요율은 거기서 고친다). 요율표 HTML 숫자는 검색엔진용 사본이고 화면에선 엔진 값으로 덮어쓴다 → 요율이 바뀌면 HTML 도 같이. 결과 링크의 값은 `#` 뒤(서버로 안 감). Play 링크에 `utm_medium=webcalc` — Play Console 획득 보고서로 효과를 본다
+- ✅ 2026-12-22 **웹 계산기 1호** `/realestatecal/calculator/`(중개보수) — 앱 소개 옆의 동작하는 계산기. 화면 `assets/js/calc-brokerage.js`·공용 스타일 `assets/css/calc.css`(다음 세목도 이걸 쓴다), **계산은 `https://calc.boolint.com/brokerage.js`**(정본 `~/server/calc-kr`, 앱과 패리티 — 요율은 거기서 고친다). 요율표 HTML 숫자는 검색엔진용 사본이고 화면에선 엔진 값으로 덮어쓴다 → 요율이 바뀌면 HTML 도 같이. 결과 링크의 값은 `#` 뒤(서버로 안 감). Play 링크에 `utm_medium=webcalc` — Play Console 획득 보고서로 효과를 본다. Google 색인 요청 2026-12-22 완료, 네이버 수집 요청은 사용자가 직접(Claude 브라우저 도구는 서치어드바이저 접근 불가)
 - ✅ 2026-12-18 새 앱 페이지 둘 — `/imjang/`(임장비서, 부동산·세금) · `/trail/`(숨은 길 지도, 일상 도구), trendvideo 를 `알고리즘 탈출` 로 개명·채널 탭 풀랜딩(화면은 목업 데이터 그대로 두기로 사용자 결정, 카드 갤러리 안 만듦), 홈 작은 타일 폰 이미지를 설명 바로 아래 흐름 배치로(`v2.css?v=20261218a`)
 - ✅ 2026-12-17 검색 유입 정비 — 네이버 서치어드바이저 등록(홈 메타 태그)·사이트맵 제출, 기본 설명만 나가던 22쪽(홈 한·영 제목 포함) meta description, **camlocation 한·영 전면 갱신**(실시간 HLS·적설·노면·돌발·FAQ, 스크린샷 `screenshots/{ko,en}/` = 스토어 원본에서 광고 띠 자름), 두 쪽 Google 색인 요청. ⏭ **1월 초 Search Console 월간 보고서로 효과 확인** → 오르면 SatPic·MyWeather 영어 페이지에 같은 방식(클릭의 2/3 가 `/en/camlocation/` 이었다)
 - ✅ 2026-10-15 v2 전면 재설계 (redesign 브랜치) — 홈·모든 앱 소개·도움말·privacy·404·/trend/ 가 v2, 옛 레이아웃·CSS 삭제. 정본 `docs/REDESIGN_V2_SPEC.md`
