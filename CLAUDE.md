@@ -190,6 +190,7 @@ homepage/
 - git push 허용
 
 ## 완료된 작업
+- ✅ 2026-12-23 **웹 계산기 3호** `/gifttax/calculator/`(증여세 + 부동산 증여 취득세 — 부담부증여·농지는 앱으로 안내). 취득세 계산기에서 증여를 고르면 "증여세도 계산하기" 로 이어진다. 10년 안에 받은 금액의 "그때 세금" 은 묻지 않고 그 금액만으로 추정한다(앱의 수증자 비교와 같은 방식). 다음은 전월세와 모음 페이지 `/calculator/`
 - ✅ 2026-12-23 **웹 계산기 2호** `/acqtax/calculator/`(취득세 — 농지·법인 중과 제외는 앱으로 안내) + **계산기 묶음**: 제목 위 공통 탭(`_includes/v2/calc-tabs.njk`, 목록은 `_data/calculators.json` — 실제로 열리는 것만), 결과 아래 "다음 계산" 링크가 입력한 금액을 `#` 뒤로 넘긴다. 화면 공용 함수는 `assets/js/calc-ui.js`. **새 계산기**: ① calculators.json 에 줄 추가 ② `acqtax/calculator/index.njk`·`calc-acqtax.js` 를 본보기로 ③ 관련 계산기에 `link('<key>', {...})` + `calc__next`. 다음은 증여세·전월세와 모음 페이지 `/calculator/`(상황별 안내), 양도세는 2027-02 이후
 - ✅ 2026-12-22 **웹 계산기 1호** `/realestatecal/calculator/`(중개보수) — 앱 소개 옆의 동작하는 계산기. 화면 `assets/js/calc-brokerage.js`·공용 스타일 `assets/css/calc.css`(다음 세목도 이걸 쓴다), **계산은 `https://calc.boolint.com/brokerage.js`**(정본 `~/server/calc-kr`, 앱과 패리티 — 요율은 거기서 고친다). 요율표 HTML 숫자는 검색엔진용 사본이고 화면에선 엔진 값으로 덮어쓴다 → 요율이 바뀌면 HTML 도 같이. 결과 링크의 값은 `#` 뒤(서버로 안 감). Play 링크에 `utm_medium=webcalc` — Play Console 획득 보고서로 효과를 본다. Google 색인 요청 2026-12-22 완료, 네이버 수집 요청은 사용자가 직접(Claude 브라우저 도구는 서치어드바이저 접근 불가)
 - ✅ 2026-12-18 새 앱 페이지 둘 — `/imjang/`(임장비서, 부동산·세금) · `/trail/`(숨은 길 지도, 일상 도구), trendvideo 를 `알고리즘 탈출` 로 개명·채널 탭 풀랜딩(화면은 목업 데이터 그대로 두기로 사용자 결정, 카드 갤러리 안 만듦), 홈 작은 타일 폰 이미지를 설명 바로 아래 흐름 배치로(`v2.css?v=20261218a`)

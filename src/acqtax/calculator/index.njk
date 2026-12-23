@@ -4,7 +4,7 @@ lang: ko
 title: "취득세 계산기 — 아파트·주택·오피스텔 취득세 바로 계산"
 description: "부동산 취득세를 웹에서 바로 계산합니다. 매매가와 주택 수, 조정대상지역만 고르면 취득세·지방교육세·농어촌특별세 합계를 보여 줍니다. 매매·상속·증여·신축을 지원합니다."
 pageCss: /assets/css/calc.css?v=20261223a
-pageJs: /assets/js/calc-acqtax.js?v=20261223a
+pageJs: /assets/js/calc-acqtax.js?v=20261223c
 ---
 {# 동작하는 웹 계산기 2호. 계산은 calc.boolint.com/acqtax.js(정본 ~/server/calc-kr) — 세율은 거기서 고친다.
    아래 세율표의 숫자는 검색엔진이 읽을 사본이고, 화면에서는 calc-acqtax.js 가 엔진 값으로 덮어쓴다(data-h = 주택 조건, data-e = 그 외) #}
@@ -88,6 +88,7 @@ pageJs: /assets/js/calc-acqtax.js?v=20261223a
         </dl>
         <button type="button" class="btn btn--primary calc__copy" id="r-copy" disabled>결과 복사</button>
         <a class="calc__next" id="next" href="/realestatecal/calculator/" data-calc="brokerage"><span><strong>이 부동산의 중개보수도 계산하기</strong><small id="next-say">부동산을 살 때 함께 드는 비용입니다</small></span><b aria-hidden="true">→</b></a>
+        <a class="calc__next" id="next-gift" href="/gifttax/calculator/" data-calc="gifttax" hidden><span><strong>증여세도 계산하기</strong><small id="next-gift-say">증여받을 때 취득세와 따로 내는 세금입니다</small></span><b aria-hidden="true">→</b></a>
       </div>
     </div>
   </div>

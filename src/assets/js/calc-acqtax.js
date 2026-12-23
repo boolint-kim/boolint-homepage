@@ -82,6 +82,12 @@
     link('brokerage', buy && price ? { object: house ? 'house' : 'etc', trade: 'sale', price } : null);
     $('next-say').textContent = price ? manText(price) + ' 그대로 이어서 계산합니다' : '부동산을 살 때 함께 드는 비용입니다';
 
+    // 증여면 증여세 계산기로 금액을 넘긴다
+    const gift = reason === 'gift';
+    $('next-gift').hidden = !gift;
+    link('gifttax', gift && price ? Object.assign({ object: form.object.value, price }, house && over ? { area: 'over' } : {}, jojung ? { jojung: 1, qty: 2 } : {}) : null);
+    $('next-gift-say').textContent = price ? manText(price) + ' 그대로 이어서 계산합니다' : '증여받을 때 취득세와 따로 내는 세금입니다';
+
     const ok = price > 0, p = price * 10000;
     $('r-fee').classList.toggle('is-empty', !ok);
     $('r-copy').disabled = !ok;

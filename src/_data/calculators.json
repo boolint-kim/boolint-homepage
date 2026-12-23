@@ -8,5 +8,10 @@
     "key": "acqtax",
     "name": "취득세",
     "url": "/acqtax/calculator/"
+  },
+  {
+    "key": "gifttax",
+    "name": "증여세",
+    "url": "/gifttax/calculator/"
   }
 ]
