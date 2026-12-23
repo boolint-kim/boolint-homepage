@@ -1,6 +1,6 @@
 // 취득세 웹 계산기 화면 — 계산은 전부 https://calc.boolint.com/acqtax.js (정본 ~/server/calc-kr, 앱과 패리티)
 // 여기서는 입력을 넘기고 결과를 그리기만 한다. 세율·산식을 이 파일에 적지 말 것
-// 주소로 받는 값(# 뒤): #object=house|etc&reason=buy|inherit|gift|build&qty=1|2|3|4|corp&jojung=1&area=over&price=만원
+// 주소로 받는 값(# 뒤): #object=house|etc&reason=buy|inherit|gift|build&qty=1|2|3|4|corp&jojung=1&low=1&area=over&price=만원
 //   qty 는 매매 = 산 뒤 주택 수, 상속 = 상속 뒤 주택 수, 증여 = 증여자의 주택 수
 (function () {
   const { $, num, won, manText, read, bind, copyButton, link } = window.CalcUI;
@@ -18,9 +18,9 @@
   };
   const pct = r => +r.toFixed(3) + '%';
 
-  function houseRate(reason, qty, jojung, over, won) {
+  function houseRate(reason, qty, jojung, over, won, low) {
     const corp = qty === 'corp', n = corp ? 1 : +qty;
-    return A.houseRate(REASON[reason], reason === 'gift' ? n : 1, reason === 'gift' ? 1 : n, jojung, corp, over, won, false);
+    return A.houseRate(REASON[reason], reason === 'gift' ? n : 1, reason === 'gift' ? 1 : n, jojung, corp, over, won, !!low);
   }
 
   // 세율표의 숫자를 엔진 값으로 맞춘다(HTML 에 적힌 값은 검색엔진용 사본) — data-h="취득원인,주택 수,조정,금액(만원)[,끝 금액]"
@@ -65,12 +65,14 @@
     // 조정대상지역은 세율이 갈리는 조건에서만 묻는다
     const askJojung = house && ((reason === 'buy' && (qty === '2' || qty === '3')) || (reason === 'gift' && qty === '2'));
     const jojung = askJojung && form.jojung.value === '1', over = form.area.value === 'over';
+    // 중과 제외 주택은 중과되는 조건에서만 묻는다(기준은 공시가격 — 매매가로 거르지 않는다)
+    const askLow = house && reason === 'buy' && price > 0 && houseRate(reason, qty, jojung, over, price * 10000).chi !== houseRate(reason, '1', false, over, price * 10000).chi;
+    const low = askLow && form.low.value === '1';
+    $('low-field').hidden = !askLow;
     $('jojung-field').hidden = !askJojung;
     $('area-field').hidden = !house;
     $('etc-hint').hidden = house;
     const hint = !house ? '' : reason === 'buy' && qty === '2' ? '이사하느라 잠깐 2주택이 되고 3년(두 집 모두 조정대상지역이면 2년) 안에 먼저 살던 집을 팔 예정이면 1주택을 고르세요(일시적 2주택).'
-      : reason === 'buy' && (qty === '3' || qty === '4') ? '공시가격 1억 원 이하(서울·경기·인천 밖은 2억 원 이하)인 집은 중과하지 않으니 1주택을 고르세요. 정비구역의 집은 제외합니다.'
-      : reason === 'buy' && qty === 'corp' ? '법인의 중과 제외 주택은 앱에서 계산할 수 있습니다.'
       : reason === 'inherit' && qty === '1' ? '집이 없던 가구가 상속으로 1주택이 되는 경우입니다.' : '';
     $('qty-hint').textContent = hint;
     $('qty-hint').hidden = !hint;
@@ -99,7 +101,7 @@
       rows.forEach(x => x.tr.classList.remove('is-on'));
       return;
     }
-    const r = house ? houseRate(reason, qty, jojung, over, p) : A.etcRate(REASON[reason]);
+    const r = house ? houseRate(reason, qty, jojung, over, p, low) : A.etcRate(REASON[reason]);
     const tax = A.amount(r, p), rate = A.total(r);
     const line = v => won(v * p / 100) + ' (' + pct(v) + ')';
     // 6억 초과 9억 이하의 미끄러지는 구간인가 — 양 끝 줄과 세율이 같을 수 있어 금액으로 가른다(표시용)
@@ -110,7 +112,8 @@
     $('r-chi').textContent = line(r.chi);
     $('r-ji').textContent = line(r.ji);
     $('r-nong').textContent = r.nong ? line(r.nong) : '없음';
-    $('r-say').textContent = heavy ? '중과세율 ' + pct(r.chi) + '가 적용됐습니다.'
+    $('r-say').textContent = low ? '중과하지 않는 집이라 1주택과 같은 세율입니다.'
+      : heavy ? '중과세율 ' + pct(r.chi) + '가 적용됐습니다.'
       : slide ? '6억 원 초과 9억 원 이하는 금액에 따라 세율이 조금씩 오릅니다.'
       : house && buy && price <= 10000 && +qty >= 2 ? '1억 원 이하라 중과하지 않은 세율입니다. 정비구역의 집은 중과될 수 있습니다.'
       : '취득세에 지방교육세와 농어촌특별세를 더한 금액입니다.';
@@ -121,9 +124,10 @@
     if (house) {
       if (QTY[reason]) q.set('qty', qty);
       if (jojung) q.set('jojung', 1);
+      if (low) q.set('low', 1);
       if (over) q.set('area', 'over');
     }
-    const cond = house ? [QTY[reason] && QTY[reason].legend + ' ' + QTY[reason].items[qty], askJojung && (jojung ? '조정대상지역' : '조정대상지역 아님'),
+    const cond = house ? [QTY[reason] && QTY[reason].legend + ' ' + QTY[reason].items[qty], askJojung && (jojung ? '조정대상지역' : '조정대상지역 아님'), low && '중과 제외 주택',
       '전용 85제곱미터 ' + (over ? '초과' : '이하')].filter(Boolean).join(' / ') : '';
     copyText = ['[취득세 계산]', (house ? '주택 ' : '오피스텔·상가·토지 ') + REASON_NAME[reason], PRICE_NAME[reason] + ' ' + manText(price), cond,
       '취득세 ' + line(r.chi), '지방교육세 ' + line(r.ji), r.nong ? '농어촌특별세 ' + line(r.nong) : '', '합계 ' + won(tax) + ' (' + pct(rate) + ')']
@@ -133,6 +137,7 @@
   const q = new URLSearchParams(location.hash.slice(1));
   if (['house', 'etc'].includes(q.get('object'))) form.object.value = q.get('object');
   if (Object.hasOwn(REASON, q.get('reason'))) form.reason.value = q.get('reason');
+  if (q.get('low') === '1') form.low.value = '1';
   if (q.get('jojung') === '1') form.jojung.value = '1';
   if (q.get('area') === 'over') form.area.value = 'over';
   if (/^\d+$/.test(q.get('price'))) form.price.value = q.get('price');
