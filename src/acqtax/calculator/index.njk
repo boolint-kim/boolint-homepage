@@ -18,10 +18,10 @@ pageJs: /assets/js/calc-acqtax.js?v=20261223a
 
 <section class="calc-hero dark">
   <div class="wrap">
-    <a href="/acqtax/" class="back">← 취득세 앱 소개</a>
+    {% include "v2/calc-tabs.njk" %}
     <h1>취득세 계산기</h1>
     <p class="lead">매매가와 주택 수를 넣으면 취득세, 지방교육세, 농어촌특별세를 더한 금액을 바로 계산합니다. 입력한 금액은 서버로 보내지 않습니다.</p>
-    {% include "v2/calc-tabs.njk" %}
+    <a href="/acqtax/" class="calc-hero__app">취득세 앱 소개 보기 →</a>
   </div>
 </section>
 

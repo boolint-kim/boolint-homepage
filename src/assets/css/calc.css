@@ -1,6 +1,7 @@
 /* 웹 계산기 공용 (/realestatecal/calculator/ 부터, 2026-12-22) — 토큰은 v2.css 의 :root 를 쓴다 */
 .calc-hero { padding-block: clamp(28px, 4vw, 44px) clamp(88px, 10vw, 120px); }
-.calc-hero .back { margin-bottom: 1.25rem; }
+.calc-hero__app { display: inline-block; margin-top: .75rem; padding-block: .25rem; color: #b9c4d6; font-size: var(--fs-sm); text-decoration: none; }
+.calc-hero__app:hover { color: #fff; }
 .calc-hero h1 { font-size: var(--fs-h1); font-weight: 800; letter-spacing: -.03em; margin-bottom: .75rem; }
 .calc-hero .lead { max-width: 38rem; }
 
@@ -73,8 +74,8 @@
 .qa h3 { font-size: 1.0625rem; margin-bottom: .5rem; }
 .qa p { color: var(--ink-2); font-size: var(--fs-sm); }
 
-/* 계산기 사이 이동 — 카드 위 공통 탭, 결과 아래 다음 계산 */
-.calc-tabs { display: inline-flex; max-width: 100%; overflow-x: auto; gap: 4px; padding: 4px; margin-top: 1.5rem; border-radius: 999px; background: rgba(255, 255, 255, .1); }
+/* 계산기 사이 이동 — 제목 위 공통 탭, 결과 아래 다음 계산 */
+.calc-tabs { display: inline-flex; max-width: 100%; overflow-x: auto; gap: 4px; padding: 4px; margin-bottom: 1.5rem; border-radius: 999px; background: rgba(255, 255, 255, .1); }
 .calc-tabs a { flex: none; display: flex; align-items: center; min-height: 44px; padding: 0 1.25rem; border-radius: 999px; color: #dbe3f0; font-size: var(--fs-sm); font-weight: 700; text-decoration: none; }
 .calc-tabs a:hover { background: rgba(255, 255, 255, .1); }
 .calc-tabs a[aria-current] { background: #fff; color: var(--brand); }

@@ -18,10 +18,10 @@ pageJs: /assets/js/calc-brokerage.js?v=20261223a
 
 <section class="calc-hero dark">
   <div class="wrap">
-    <a href="/realestatecal/" class="back">← 중개보수 앱 소개</a>
+    {% include "v2/calc-tabs.njk" %}
     <h1>중개수수료 계산기</h1>
     <p class="lead">매매·전세·월세 금액을 넣으면 법정 상한 중개보수(복비)를 바로 계산합니다. 입력한 금액은 서버로 보내지 않습니다.</p>
-    {% include "v2/calc-tabs.njk" %}
+    <a href="/realestatecal/" class="calc-hero__app">중개보수 앱 소개 보기 →</a>
   </div>
 </section>
 
