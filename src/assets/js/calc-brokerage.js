@@ -2,7 +2,7 @@
 // 여기서는 입력을 넘기고 결과를 그리기만 한다. 요율·구간·환산식을 이 파일에 적지 말 것
 // 주소로 값을 받는다(# 뒤라 서버로 가지 않는다 — 화면의 "서버로 보내지 않습니다" 문구와 짝. ? 로 바꾸지 말 것): #object=house|office|etc&trade=sale|jeonse|wolse&price=만원&rent=만원&vat=0
 (function () {
-  const $ = id => document.getElementById(id);
+  const { $, num, won, manText, read, bind, copyButton, link } = window.CalcUI;
   const form = $('calc-form');
   const B = window.Calc && window.Calc.brokerage;
   if (!B) { $('calc-error').hidden = false; return; }
@@ -12,16 +12,6 @@
   const TRADE = { sale: '매매', jeonse: '전세', wolse: '월세' };
   const PRICE_NAME = { sale: '매매가', jeonse: '전세 보증금', wolse: '보증금' };
 
-  const digits = s => String(s || '').replace(/\D/g, '');
-  const num = el => parseInt(digits(el.value), 10) || 0;
-  const comma = n => n.toLocaleString('ko-KR');
-  const won = d => comma(Math.round(d)) + '원';
-  // 만원 → "3억 4,000만 원"
-  function manText(m) {
-    if (!m) return '';
-    const e = Math.floor(m / 10000), r = m % 10000;
-    return (e ? comma(e) + '억' : '') + (e && r ? ' ' : '') + (r ? comma(r) + '만' : '') + ' 원';
-  }
   // 요율표 한 줄의 구간 글 — [물건, 거래, 하한, 상한, ‰, 한도]
   function rangeText(r) {
     if (r[2] === 0 && r[3] === -1) return '금액 구간 없음';
@@ -41,12 +31,6 @@
     td[2].textContent = limitText(r);
   });
 
-  // 입력칸 아래 줄 — 비어 있으면 단위 안내, 넣으면 읽어 준 금액
-  function read(id, v, hint) {
-    $(id).textContent = manText(v) || hint;
-    $(id).classList.toggle('is-hint', !v);
-  }
-
   let copyText = '';
   function render() {
     const o = form.object.value, t = form.trade.value, vat = form.vat.value === '10';
@@ -57,6 +41,11 @@
     $('office-hint').hidden = o !== 'office';
     read('price-read', p1, '만 원 단위로 넣으세요. 9억 원이면 90,000');
     read('rent-read', p2, '만 원 단위로 넣으세요. 50만 원이면 50');
+
+    // 매매면 취득세 계산기로 금액을 넘긴다(오피스텔·토지·상가는 취득세에서 한 묶음)
+    $('next').hidden = t !== 'sale';
+    link('acqtax', t === 'sale' && p1 ? { object: o === 'house' ? 'house' : 'etc', price: p1 } : null);
+    $('next-say').textContent = p1 ? manText(p1) + ' 그대로 이어서 계산합니다' : '집을 살 때 함께 드는 세금입니다';
 
     const ok = p1 + p2 > 0;
     const r = ok ? B.item(OBJECT[o], TRADE[t], p1, p2) : null;
@@ -93,34 +82,13 @@
       .concat('', location.origin + location.pathname + '#' + q).join('\n');
   }
 
-  // 입력 중 쉼표 — 커서는 "뒤에 남은 숫자 개수" 로 되돌린다
-  function format(el) {
-    const after = digits(el.value.slice(el.selectionStart)).length;
-    const d = digits(el.value).replace(/^0+(?=\d)/, '').slice(0, +el.dataset.max);
-    el.value = d ? comma(+d) : '';
-    let pos = el.value.length, seen = 0;
-    while (pos > 0 && seen < after) { pos--; if (/\d/.test(el.value[pos])) seen++; }
-    if (document.activeElement === el) el.setSelectionRange(pos, pos);
-  }
-
   const q = new URLSearchParams(location.hash.slice(1));
   if (Object.hasOwn(OBJECT, q.get('object'))) form.object.value = q.get('object');
   if (Object.hasOwn(TRADE, q.get('trade'))) form.trade.value = q.get('trade');
   if (q.get('vat') === '0') form.vat.value = '0';
   if (/^\d+$/.test(q.get('price'))) form.price.value = q.get('price');
   if (/^\d+$/.test(q.get('rent'))) form.rent.value = q.get('rent');
-  [form.price, form.rent].forEach(el => { format(el); el.addEventListener('input', () => { format(el); render(); }); });
-  form.addEventListener('change', render);
-  form.addEventListener('submit', e => { e.preventDefault(); document.activeElement.blur(); });
-
-  const copyBtn = $('r-copy'), copyLabel = copyBtn.textContent;
-  let timer;
-  copyBtn.addEventListener('click', async () => {
-    let done = true;
-    try { await navigator.clipboard.writeText(copyText); } catch (e) { done = false; }
-    copyBtn.textContent = done ? '복사했습니다' : '복사하지 못했습니다';
-    clearTimeout(timer);
-    timer = setTimeout(() => { copyBtn.textContent = copyLabel; }, 1800);
-  });
+  bind(form, [form.price, form.rent], render);
+  copyButton($('r-copy'), () => copyText);
   render();
 })();

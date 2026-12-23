@@ -1,0 +1,12 @@
+[
+  {
+    "key": "brokerage",
+    "name": "중개보수",
+    "url": "/realestatecal/calculator/"
+  },
+  {
+    "key": "acqtax",
+    "name": "취득세",
+    "url": "/acqtax/calculator/"
+  }
+]

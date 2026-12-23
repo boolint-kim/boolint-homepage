@@ -1,0 +1,161 @@
+---
+layout: layouts/v2.njk
+lang: ko
+title: "취득세 계산기 — 아파트·주택·오피스텔 취득세 바로 계산"
+description: "부동산 취득세를 웹에서 바로 계산합니다. 매매가와 주택 수, 조정대상지역만 고르면 취득세·지방교육세·농어촌특별세 합계를 보여 줍니다. 매매·상속·증여·신축을 지원합니다."
+pageCss: /assets/css/calc.css?v=20261223a
+pageJs: /assets/js/calc-acqtax.js?v=20261223a
+---
+{# 동작하는 웹 계산기 2호. 계산은 calc.boolint.com/acqtax.js(정본 ~/server/calc-kr) — 세율은 거기서 고친다.
+   아래 세율표의 숫자는 검색엔진이 읽을 사본이고, 화면에서는 calc-acqtax.js 가 엔진 값으로 덮어쓴다(data-h = 주택 조건, data-e = 그 외) #}
+{% import "v2/macros.njk" as m %}
+{% set app = apps | bySlug('acqtax') %}
+{% set playUrl = 'https://play.google.com/store/apps/details?id=' + app.packageName + '&referrer=utm_source%3Dboolint%26utm_medium%3Dwebcalc' %}
+{% set calcKey = 'acqtax' %}
+
+<script src="https://calc.boolint.com/acqtax.js" defer></script>
+<script src="/assets/js/calc-ui.js?v=20261223a" defer></script>
+
+<section class="calc-hero dark">
+  <div class="wrap">
+    <a href="/acqtax/" class="back">← 취득세 앱 소개</a>
+    <h1>취득세 계산기</h1>
+    <p class="lead">매매가와 주택 수를 넣으면 취득세, 지방교육세, 농어촌특별세를 더한 금액을 바로 계산합니다. 입력한 금액은 서버로 보내지 않습니다.</p>
+    {% include "v2/calc-tabs.njk" %}
+  </div>
+</section>
+
+<section class="calc" aria-label="취득세 계산기">
+  <div class="wrap">
+    <div class="calc__card">
+      <form class="calc__form" id="calc-form" autocomplete="off">
+        <p class="calc__error" id="calc-error" hidden>계산 파일을 불러오지 못했습니다. 네트워크를 확인하고 새로고침해 주세요.</p>
+        <noscript><p class="calc__error">계산하려면 자바스크립트를 켜 주세요. 세율표는 아래에서 볼 수 있습니다.</p></noscript>
+        <fieldset>
+          <legend>물건</legend>
+          <div class="seg">
+            <label><input type="radio" name="object" value="house" checked><span>주택</span></label>
+            <label><input type="radio" name="object" value="etc"><span>오피스텔·상가·토지</span></label>
+          </div>
+          <p class="calc__hint" id="etc-hint" hidden>농지(논·밭·과수원)는 세율이 달라 앱에서 계산할 수 있습니다.</p>
+        </fieldset>
+        <fieldset>
+          <legend>취득 방법</legend>
+          <div class="seg">
+            <label><input type="radio" name="reason" value="buy" checked><span>매매</span></label>
+            <label><input type="radio" name="reason" value="inherit"><span>상속</span></label>
+            <label><input type="radio" name="reason" value="gift"><span>증여</span></label>
+            <label><input type="radio" name="reason" value="build"><span>신축</span></label>
+          </div>
+        </fieldset>
+        <div class="calc__field">
+          <label class="calc__label" for="price" id="price-label">매매가</label>
+          <div class="calc__input"><input id="price" name="price" inputmode="numeric" enterkeyhint="done" placeholder="예: 90,000" data-max="8"><span class="calc__unit">만 원</span></div>
+          <p class="calc__read is-hint" id="price-read">만 원 단위로 넣으세요. 9억 원이면 90,000</p>
+        </div>
+        <fieldset id="qty-field">
+          <legend id="qty-legend">산 뒤의 주택 수</legend>
+          <div class="seg" id="qty-seg"></div>
+          <p class="calc__hint" id="qty-hint" hidden></p>
+        </fieldset>
+        <fieldset id="jojung-field" hidden>
+          <legend>조정대상지역</legend>
+          <div class="seg">
+            <label><input type="radio" name="jojung" value="0" checked><span>아닙니다</span></label>
+            <label><input type="radio" name="jojung" value="1"><span>맞습니다</span></label>
+          </div>
+        </fieldset>
+        <fieldset id="area-field" style="margin-bottom:0">
+          <legend>전용면적</legend>
+          <div class="seg">
+            <label><input type="radio" name="area" value="under" checked><span>85제곱미터 이하</span></label>
+            <label><input type="radio" name="area" value="over"><span>85제곱미터 초과</span></label>
+          </div>
+        </fieldset>
+      </form>
+
+      <div class="calc__result">
+        <div aria-live="polite">
+          <p class="calc__cap">내야 할 세금 합계</p>
+          <p class="calc__fee is-empty" id="r-fee">0원</p>
+          <p class="calc__say" id="r-say">금액을 넣으면 바로 계산됩니다.</p>
+        </div>
+        <dl class="calc__rows">
+          <div><dt>취득세</dt><dd id="r-chi">-</dd></div>
+          <div><dt>지방교육세</dt><dd id="r-ji">-</dd></div>
+          <div><dt>농어촌특별세</dt><dd id="r-nong">-</dd></div>
+          <div class="is-total"><dt>합계 세율</dt><dd id="r-rate">-</dd></div>
+        </dl>
+        <button type="button" class="btn btn--primary calc__copy" id="r-copy" disabled>결과 복사</button>
+        <a class="calc__next" id="next" href="/realestatecal/calculator/" data-calc="brokerage"><span><strong>이 부동산의 중개보수도 계산하기</strong><small id="next-say">부동산을 살 때 함께 드는 비용입니다</small></span><b aria-hidden="true">→</b></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% macro row(key, name, under, over) %}<tr data-h="{{ key }}"><td>{{ name }}</td><td>{{ under }}</td><td>{{ over }}</td></tr>{% endmacro %}
+<section class="section">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">세율표</p>
+      <h2>부동산 취득세율표</h2>
+      <p>취득세에 지방교육세와 농어촌특별세를 더한 세율입니다. 위에 금액을 넣으면 해당하는 줄에 색이 들어옵니다.</p>
+    </div>
+    <div class="rates">
+      <table>
+        <caption>주택 매매</caption>
+        <thead><tr><th scope="col">조건</th><th scope="col">85제곱미터 이하</th><th scope="col">85제곱미터 초과</th></tr></thead>
+        <tbody>
+          {{ row('buy,1,0,60000', '1주택, 비조정 2주택: 6억 원 이하', '1.1%', '1.3%') }}
+          {{ row('buy,1,0,60001,90000', '1주택, 비조정 2주택: 6억 원 초과 ~ 9억 원 이하', '1.1% ~ 3.3%', '1.3% ~ 3.5%') }}
+          {{ row('buy,1,0,90001', '1주택, 비조정 2주택: 9억 원 초과', '3.3%', '3.5%') }}
+          {{ row('buy,2,1,60000', '조정 2주택, 비조정 3주택', '8.4%', '9%') }}
+          {{ row('buy,3,1,60000', '조정 3주택, 4주택 이상, 법인', '12.4%', '13.4%') }}
+        </tbody>
+      </table>
+      <table>
+        <caption>주택 상속·증여·신축</caption>
+        <thead><tr><th scope="col">조건</th><th scope="col">85제곱미터 이하</th><th scope="col">85제곱미터 초과</th></tr></thead>
+        <tbody>
+          {{ row('inherit,1,0,60000', '상속: 집이 없던 가구가 1주택', '0.96%', '1.16%') }}
+          {{ row('inherit,2,0,60000', '상속: 그 밖의 경우', '2.96%', '3.16%') }}
+          {{ row('gift,1,0,60000', '증여', '3.8%', '4%') }}
+          {{ row('gift,2,1,60000', '증여: 조정대상지역, 주는 사람 2주택 이상, 3억 원 이상', '12.4%', '13.4%') }}
+          {{ row('build,1,0,60000', '신축', '2.96%', '3.16%') }}
+        </tbody>
+      </table>
+      <table>
+        <caption>오피스텔·상가·토지(농지 제외)</caption>
+        <thead><tr><th scope="col">취득 방법</th><th scope="col">합계 세율</th></tr></thead>
+        <tbody>
+          <tr data-e="buy"><td>매매</td><td>4.6%</td></tr>
+          <tr data-e="inherit"><td>상속</td><td>3.16%</td></tr>
+          <tr data-e="gift"><td>증여</td><td>4%</td></tr>
+          <tr data-e="build"><td>신축</td><td>3.16%</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section section--soft">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">자주 묻는 것</p>
+      <h2>계산 전에 알아 두세요</h2>
+    </div>
+    <div class="qa">
+      <div><h3>9억 원 아파트를 사면 취득세가 얼마인가요?</h3><p>1주택이고 전용면적이 85제곱미터 이하이면 3.3%, 2,970만 원입니다. 취득세가 2,700만 원, 지방교육세가 270만 원입니다. 같은 조건에서 6억 원이면 660만 원입니다.</p></div>
+      <div><h3>주택 수는 어떻게 세나요?</h3><p>이번에 사는 집까지 넣어서, 주민등록을 함께 하는 가구 전체의 집을 셉니다. 조합원입주권, 분양권, 주택분 재산세를 내는 오피스텔도 들어갈 수 있습니다. 취득한 시기에 따라 빠지기도 합니다.</p></div>
+      <div><h3>이사하면서 잠깐 2주택이 되면요?</h3><p>먼저 살던 집을 3년 안에 팔면 1주택 세율로 냅니다. 이때는 1주택을 고르세요. 기한 안에 팔지 못하면 덜 낸 세금을 더 내야 합니다.</p></div>
+      <div><h3>공시가격이 낮은 집도 중과되나요?</h3><p>공시가격이 1억 원 이하인 집은 다주택자가 사도 중과하지 않습니다. 정비구역의 집은 예외입니다. 이 계산기는 공시가격을 묻지 않고, 매매가가 1억 원 이하일 때만 중과를 뺍니다.</p></div>
+      <div><h3>생애최초 감면이 들어 있나요?</h3><p>들어 있지 않습니다. 생애최초 주택, 신혼부부, 출산 가구 같은 감면은 조건이 자주 바뀝니다. 대상인지는 집이 있는 시·군·구청 세무과에 물어보세요.</p></div>
+      <div><h3>언제까지 내야 하나요?</h3><p>매매는 취득한 날부터 60일 안에 신고하고 냅니다. 보통 잔금을 치른 날이 취득한 날입니다. 증여는 취득한 달의 말일부터 3개월, 상속은 돌아가신 달의 말일부터 6개월입니다.</p></div>
+    </div>
+    <p class="calc__hint" style="margin-top:2.5rem">계산 결과는 참고용입니다. 상속과 증여는 시가인정액이나 시가표준액처럼 정해진 가액으로 계산하므로 실제 금액과 다를 수 있습니다. 별장·고급주택 중과와 각종 감면은 넣지 않았습니다. 정확한 금액은 시·군·구청 세무과나 세무사에게 확인하세요. 이 계산기는 정부기관이 운영하지 않습니다.</p>
+  </div>
+</section>
+
+{{ m.cta({ app: app, lang: 'ko', title: '농지와 법인 취득까지<br>앱에서 계산해 보세요',
+  lead: '앱에서는 농지와 자경농민 감면, 법인의 중과 제외 주택도 계산할 수 있습니다. 회원가입 없이 바로 씁니다.',
+  playUrl: playUrl, appStoreUrl: app.appStoreUrl, note: '무료 · 광고 포함 · 인앱 결제 없음' }) }}

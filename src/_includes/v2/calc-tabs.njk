@@ -1,0 +1,5 @@
+{# 웹 계산기 공통 탭 — 목록은 _data/calculators.json(실제로 열리는 것만). 페이지에서 {% set calcKey = '…' %} 뒤에 include
+   data-calc 의 href 는 화면 JS(CalcUI.link)가 입력한 금액을 # 뒤에 붙여 바꾼다 #}
+<nav class="calc-tabs" aria-label="다른 계산기">
+  {% for c in calculators %}<a href="{{ c.url }}" data-calc="{{ c.key }}"{% if c.key == calcKey %} aria-current="page"{% endif %}>{{ c.name }}</a>{% endfor %}
+</nav>

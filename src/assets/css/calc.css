@@ -72,3 +72,18 @@
 @media (min-width: 900px) { .qa { grid-template-columns: 1fr 1fr; } }
 .qa h3 { font-size: 1.0625rem; margin-bottom: .5rem; }
 .qa p { color: var(--ink-2); font-size: var(--fs-sm); }
+
+/* 계산기 사이 이동 — 카드 위 공통 탭, 결과 아래 다음 계산 */
+.calc-tabs { display: inline-flex; max-width: 100%; overflow-x: auto; gap: 4px; padding: 4px; margin-top: 1.5rem; border-radius: 999px; background: rgba(255, 255, 255, .1); }
+.calc-tabs a { flex: none; display: flex; align-items: center; min-height: 44px; padding: 0 1.25rem; border-radius: 999px; color: #dbe3f0; font-size: var(--fs-sm); font-weight: 700; text-decoration: none; }
+.calc-tabs a:hover { background: rgba(255, 255, 255, .1); }
+.calc-tabs a[aria-current] { background: #fff; color: var(--brand); }
+.calc__next { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: .75rem; padding: .875rem 1rem; border: 1.5px solid var(--brand); border-radius: var(--r-sm); background: #fff; color: var(--brand); text-decoration: none; }
+.calc__next[hidden] { display: none; }
+.calc__next:hover { background: var(--brand-soft); }
+.calc__next strong { display: block; }
+.calc__next small { display: block; color: var(--muted); font-size: var(--fs-xs); }
+.calc fieldset[hidden] { display: none; }
+.calc fieldset .calc__hint { margin-top: .5rem; }
+/* 선택지가 4개를 넘으면 좁은 화면에서 줄을 바꾼다 */
+@media (max-width: 479px) { .seg--wrap { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); } }
