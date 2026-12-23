@@ -47,6 +47,11 @@
     link('acqtax', t === 'sale' && p1 ? { object: o === 'house' ? 'house' : 'etc', price: p1 } : null);
     $('next-say').textContent = p1 ? manText(p1) + ' 그대로 이어서 계산합니다' : '집을 살 때 함께 드는 세금입니다';
 
+    // 주택·오피스텔의 전세·월세면 전월세 전환으로 금액을 넘긴다
+    $('next-rent').hidden = t === 'sale' || o === 'etc';
+    $('next-rent-title').textContent = rentOn ? '전세로 바꾸면 얼마인지 보기' : '월세로 바꾸면 얼마인지 보기';
+    link('junsewolse', t === 'jeonse' && p1 ? { to: 'wolse', price: p1 } : rentOn && p1 + p2 ? { to: 'junse', deposit: p1, rent: p2 } : null);
+
     const ok = p1 + p2 > 0;
     const r = ok ? B.item(OBJECT[o], TRADE[t], p1, p2) : null;
     const fee = ok ? B.fee(OBJECT[o], TRADE[t], p1, p2) : 0;

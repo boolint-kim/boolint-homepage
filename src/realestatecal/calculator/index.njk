@@ -3,8 +3,8 @@ layout: layouts/v2.njk
 lang: ko
 title: "중개수수료 계산기 — 매매·전세·월세 복비 바로 계산"
 description: "부동산 중개수수료(중개보수, 복비)를 웹에서 바로 계산합니다. 매매·전세·월세 금액만 넣으면 법정 상한요율과 한도액을 적용하고, 월세 환산과 부가세 10% 포함 금액까지 보여 줍니다."
-pageCss: /assets/css/calc.css?v=20261223a
-pageJs: /assets/js/calc-brokerage.js?v=20261223a
+pageCss: /assets/css/calc.css?v=20261223d
+pageJs: /assets/js/calc-brokerage.js?v=20261223d
 ---
 {# 동작하는 웹 계산기. 계산은 calc.boolint.com/brokerage.js(정본 ~/server/calc-kr) — 요율은 거기서 고친다.
    아래 요율표의 숫자는 검색엔진이 읽을 사본이고, 화면에서는 calc-brokerage.js 가 엔진 값으로 덮어쓴다(data-rate = RATES 줄 번호) #}
@@ -22,6 +22,7 @@ pageJs: /assets/js/calc-brokerage.js?v=20261223a
     <h1>중개수수료 계산기</h1>
     <p class="lead">매매·전세·월세 금액을 넣으면 법정 상한 중개보수(복비)를 바로 계산합니다. 입력한 금액은 서버로 보내지 않습니다.</p>
     <a href="/realestatecal/" class="calc-hero__app">중개보수 앱 소개 보기 →</a>
+    <a href="/calculator/" class="calc-hero__app">계산기 전체 보기 →</a>
   </div>
 </section>
 
@@ -83,6 +84,7 @@ pageJs: /assets/js/calc-brokerage.js?v=20261223a
         </dl>
         <button type="button" class="btn btn--primary calc__copy" id="r-copy" disabled>결과 복사</button>
         <a class="calc__next" id="next" href="/acqtax/calculator/" data-calc="acqtax"><span><strong>이 부동산의 취득세도 계산하기</strong><small id="next-say">집을 살 때 함께 드는 세금입니다</small></span><b aria-hidden="true">→</b></a>
+        <a class="calc__next" id="next-rent" href="/junsewolse/calculator/" data-calc="junsewolse" hidden><span><strong id="next-rent-title">월세로 바꾸면 얼마인지 보기</strong><small id="next-rent-say">전월세 전환 계산기로 이동합니다</small></span><b aria-hidden="true">→</b></a>
       </div>
     </div>
   </div>

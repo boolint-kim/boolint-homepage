@@ -1,0 +1,144 @@
+---
+layout: layouts/v2.njk
+lang: ko
+title: "전월세 전환 계산기 — 전세를 월세로, 월세를 전세로"
+description: "전세를 월세로 바꾸면 매달 얼마인지, 월세를 전세로 바꾸면 얼마인지 웹에서 바로 계산합니다. 기준금리에 따른 주택 전월세전환율 상한을 넣어 두었고, 보증금별 월세표도 보여 줍니다."
+pageCss: /assets/css/calc.css?v=20261223d
+pageJs: /assets/js/calc-junsewolse.js?v=20261223d
+---
+{# 동작하는 웹 계산기 4호. 계산은 calc.boolint.com/junsewolse.js(정본 ~/server/calc-kr), 기준금리는 그 엔진이 app-data rates.json 에서 받는다.
+   아래 표와 본문의 숫자(data-f)는 검색엔진이 읽을 사본이고, 화면에서는 calc-junsewolse.js 가 엔진 값으로 덮어쓴다 → 기준금리가 바뀌면 사본도 고친다 #}
+{% import "v2/macros.njk" as m %}
+{% set app = apps | bySlug('junsewolse') %}
+{% set playUrl = 'https://play.google.com/store/apps/details?id=' + app.packageName + '&referrer=utm_source%3Dboolint%26utm_medium%3Dwebcalc' %}
+{% set calcKey = 'junsewolse' %}
+
+<script src="https://calc.boolint.com/junsewolse.js" defer></script>
+<script src="/assets/js/calc-ui.js?v=20261223a" defer></script>
+
+<section class="calc-hero dark">
+  <div class="wrap">
+    {% include "v2/calc-tabs.njk" %}
+    <h1>전월세 전환 계산기</h1>
+    <p class="lead">전세를 월세로 바꾸면 매달 얼마인지, 월세를 전세로 바꾸면 얼마인지 바로 계산합니다. 입력한 금액은 서버로 보내지 않습니다.</p>
+    <a href="/junsewolse/" class="calc-hero__app">전월세 앱 소개 보기 →</a>
+    <a href="/calculator/" class="calc-hero__app">계산기 전체 보기 →</a>
+  </div>
+</section>
+
+<section class="calc" aria-label="전월세 전환 계산기">
+  <div class="wrap">
+    <div class="calc__card">
+      <form class="calc__form" id="calc-form" autocomplete="off">
+        <p class="calc__error" id="calc-error" hidden>계산 파일을 불러오지 못했습니다. 네트워크를 확인하고 새로고침해 주세요.</p>
+        <noscript><p class="calc__error">계산하려면 자바스크립트를 켜 주세요. 예시 표는 아래에서 볼 수 있습니다.</p></noscript>
+        <fieldset>
+          <legend>바꾸는 방향</legend>
+          <div class="seg">
+            <label><input type="radio" name="to" value="wolse" checked><span>전세를 월세로</span></label>
+            <label><input type="radio" name="to" value="junse"><span>월세를 전세로</span></label>
+          </div>
+        </fieldset>
+        <div class="calc__field" id="price-field">
+          <label class="calc__label" for="price">전세금</label>
+          <div class="calc__input"><input id="price" name="price" inputmode="numeric" enterkeyhint="done" placeholder="예: 30,000" data-max="8"><span class="calc__unit">만 원</span></div>
+          <p class="calc__read is-hint" id="price-read">만 원 단위로 넣으세요. 3억 원이면 30,000</p>
+        </div>
+        <div class="calc__field">
+          <label class="calc__label" for="deposit"><span id="deposit-label">월세로 바꾼 뒤의 보증금</span></label>
+          <div class="calc__input"><input id="deposit" name="deposit" inputmode="numeric" enterkeyhint="done" placeholder="예: 10,000" data-max="8"><span class="calc__unit">만 원</span></div>
+          <p class="calc__read is-hint" id="deposit-read">만 원 단위로 넣으세요. 1억 원이면 10,000</p>
+        </div>
+        <div class="calc__field" id="rent-field" hidden>
+          <label class="calc__label" for="rent">월세</label>
+          <div class="calc__input"><input id="rent" name="rent" inputmode="numeric" enterkeyhint="done" placeholder="예: 100" data-max="6"><span class="calc__unit">만 원</span></div>
+          <p class="calc__read is-hint" id="rent-read">만 원 단위로 넣으세요. 100만 원이면 100</p>
+        </div>
+        <div class="calc__field" style="margin-bottom:0">
+          <label class="calc__label" for="rate">전월세전환율(1년)</label>
+          <div class="calc__input"><input id="rate" name="rate" inputmode="decimal" enterkeyhint="done" placeholder="예: 5"><span class="calc__unit">%</span></div>
+          <p class="calc__hint" id="rate-hint" style="margin-top:.5rem"></p>
+        </div>
+      </form>
+
+      <div class="calc__result">
+        <div aria-live="polite">
+          <p class="calc__cap" id="r-cap">매달 낼 월세</p>
+          <p class="calc__fee is-empty" id="r-fee">0원</p>
+          <p class="calc__say" id="r-say">금액을 넣으면 바로 계산됩니다.</p>
+        </div>
+        <dl class="calc__rows">
+          <div id="r-part-row"><dt>월세로 바꾸는 금액</dt><dd id="r-part">-</dd></div>
+          <div id="r-deposit-row"><dt>보증금</dt><dd id="r-deposit">-</dd></div>
+          <div><dt>1년 치 월세</dt><dd id="r-year">-</dd></div>
+          <div><dt>전환율</dt><dd id="r-rate">-</dd></div>
+          <div class="is-total" id="r-legal-row" hidden><dt>법정 상한으로 계산하면</dt><dd id="r-legal">-</dd></div>
+        </dl>
+        <button type="button" class="btn btn--primary calc__copy" id="r-copy" disabled>결과 복사</button>
+        <a class="calc__next" id="next" href="/realestatecal/calculator/" data-calc="brokerage"><span><strong>새로 계약할 때 중개보수 계산하기</strong><small id="next-say">전세와 월세 계약에 드는 비용입니다</small></span><b aria-hidden="true">→</b></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">비교표</p>
+      <h2>보증금과 전환율에 따라 달라집니다</h2>
+      <p>위에 금액을 넣으면 그 금액으로 표가 바뀝니다. 넣기 전에는 예시를 보여 줍니다.</p>
+    </div>
+    <div class="rates">
+      <table>
+        <caption id="t-wolse-cap">전세 3억 원을 전환율 5.25%로 바꿀 때</caption>
+        <thead><tr><th scope="col">보증금</th><th scope="col">월세</th></tr></thead>
+        <tbody id="t-wolse">
+          <tr><td>5,000만 원</td><td>1,093,750원</td></tr>
+          <tr><td>1억 원</td><td>875,000원</td></tr>
+          <tr><td>1억 5,000만 원</td><td>656,250원</td></tr>
+          <tr><td>2억 원</td><td>437,500원</td></tr>
+          <tr><td>2억 5,000만 원</td><td>218,750원</td></tr>
+        </tbody>
+      </table>
+      <table>
+        <caption id="t-junse-cap">보증금 5,000만 원, 월세 100만 원을 전세로 바꿀 때</caption>
+        <thead><tr><th scope="col">전환율</th><th scope="col">전세금</th></tr></thead>
+        <tbody id="t-junse">
+          <tr><td>3%</td><td>4억 5,000만 원</td></tr>
+          <tr><td>3.5%</td><td>3억 9,286만 원</td></tr>
+          <tr><td>4%</td><td>3억 5,000만 원</td></tr>
+          <tr><td>4.5%</td><td>3억 1,667만 원</td></tr>
+          <tr><td>5%</td><td>2억 9,000만 원</td></tr>
+          <tr><td>5.5%</td><td>2억 6,818만 원</td></tr>
+          <tr><td>6%</td><td>2억 5,000만 원</td></tr>
+          <tr><td>6.5%</td><td>2억 3,462만 원</td></tr>
+          <tr><td>7%</td><td>2억 2,143만 원</td></tr>
+          <tr><td>7.5%</td><td>2억 1,000만 원</td></tr>
+          <tr><td>8%</td><td>2억 원</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section section--soft">
+  <div class="wrap">
+    <div class="section__head">
+      <p class="eyebrow">자주 묻는 것</p>
+      <h2>계약을 바꾸기 전에 알아 두세요</h2>
+    </div>
+    <div class="qa">
+      <div><h3>전월세전환율이 무엇인가요?</h3><p>전세금을 월세로 바꿀 때 쓰는 1년 비율입니다. 월세로 바꾸는 금액에 전환율을 곱하고 12로 나누면 월세가 됩니다. 전세 3억 원을 보증금 1억 원으로 바꾸면 2억 원에 <span data-f="cap">5.25%</span>를 곱해 한 달에 <span data-f="rent">875,000원</span>입니다.</p></div>
+      <div><h3>전환율에 상한이 있나요?</h3><p>주택은 한국은행 기준금리에 <span data-f="spread">2%</span>를 더한 비율과 연 10% 가운데 낮은 쪽이 상한입니다. 지금은 기준금리가 <span data-f="base">3.25%</span>라 <span data-f="cap">5.25%</span>입니다(<span data-f="asof">2026.11.26</span> 기준). 상한을 넘겨 정하면 넘는 부분은 낼 의무가 없습니다.</p></div>
+      <div><h3>새로 계약할 때도 상한이 적용되나요?</h3><p>아닙니다. 살고 있는 집의 보증금을 월세로 바꾸거나 계약을 갱신하면서 바꿀 때 적용됩니다. 새 집을 계약할 때는 집주인과 정한 금액을 따릅니다.</p></div>
+      <div><h3>월세를 전세로 바꿀 때는요?</h3><p>법정 상한은 보증금을 월세로 바꿀 때의 기준이라, 반대로 바꿀 때는 서로 정한 비율을 씁니다. 전환율이 낮을수록 전세금이 커집니다.</p></div>
+      <div><h3>갱신하면서 월세를 얼마나 올릴 수 있나요?</h3><p>계약갱신요구권을 쓰면 지금 임대료의 5% 안에서만 올릴 수 있습니다. 보증금과 월세를 함께 바꾸는 경우는 앱의 월세 인상 메뉴에서 계산할 수 있습니다.</p></div>
+      <div><h3>바꾼 계약도 신고해야 하나요?</h3><p>보증금이 6,000만 원을 넘거나 월세가 30만 원을 넘으면 계약한 날부터 30일 안에 신고합니다. 금액을 바꾼 갱신 계약도 대상입니다. 도 지역의 군은 제외됩니다.</p></div>
+    </div>
+    <p class="calc__hint" style="margin-top:2.5rem">계산 결과는 참고용입니다. 상한은 주택 기준이며 상가는 다릅니다. 관리비와 대출 이자는 넣지 않았습니다. 계약 전에 공인중개사와 확인하세요. 이 계산기는 정부기관이 운영하지 않습니다.</p>
+  </div>
+</section>
+
+{{ m.cta({ app: app, lang: 'ko', title: '월세 인상과 상가 수익률은<br>앱에서 계산해 보세요',
+  lead: '앱에서는 계약을 갱신할 때의 인상 월세와 상가·오피스텔 임대 수익률도 계산할 수 있습니다. 회원가입 없이 바로 씁니다.',
+  playUrl: playUrl, appStoreUrl: app.appStoreUrl, note: '무료 · 광고 포함 · 인앱 결제 없음' }) }}

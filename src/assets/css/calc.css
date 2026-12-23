@@ -2,6 +2,7 @@
 .calc-hero { padding-block: clamp(28px, 4vw, 44px) clamp(88px, 10vw, 120px); }
 .calc-hero__app { display: inline-block; margin-top: .75rem; padding-block: .25rem; color: #b9c4d6; font-size: var(--fs-sm); text-decoration: none; }
 .calc-hero__app:hover { color: #fff; }
+.calc-hero__app + .calc-hero__app { margin-left: 1.25rem; }
 .calc-hero h1 { font-size: var(--fs-h1); font-weight: 800; letter-spacing: -.03em; margin-bottom: .75rem; }
 .calc-hero .lead { max-width: 38rem; }
 
@@ -61,7 +62,7 @@
 .calc__error { padding: .75rem 1rem; margin-bottom: 1rem; border-radius: var(--r-sm); background: #fef2f2; color: #b91c1c; font-size: var(--fs-sm); }
 
 /* 요율표 */
-.rates { display: grid; gap: clamp(24px, 4vw, 40px); }
+.rates { display: grid; align-items: start; gap: clamp(24px, 4vw, 40px); }
 @media (min-width: 900px) { .rates { grid-template-columns: 1fr 1fr; } }
 .rates table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); font-variant-numeric: tabular-nums; }
 .rates caption { text-align: left; font-size: 1.125rem; font-weight: 700; margin-bottom: .75rem; }
@@ -79,6 +80,7 @@
 .calc-tabs a { flex: none; display: flex; align-items: center; min-height: 44px; padding: 0 1.25rem; border-radius: 999px; color: #dbe3f0; font-size: var(--fs-sm); font-weight: 700; text-decoration: none; }
 .calc-tabs a:hover { background: rgba(255, 255, 255, .1); }
 .calc-tabs a[aria-current] { background: #fff; color: var(--brand); }
+@media (max-width: 479px) { .calc-tabs a { padding: 0 .75rem; } }
 .calc__next { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: .75rem; padding: .875rem 1rem; border: 1.5px solid var(--brand); border-radius: var(--r-sm); background: #fff; color: var(--brand); text-decoration: none; }
 .calc__next[hidden] { display: none; }
 .calc__next:hover { background: var(--brand-soft); }
@@ -88,3 +90,10 @@
 .calc fieldset .calc__hint { margin-top: .5rem; }
 /* 선택지가 4개를 넘으면 좁은 화면에서 줄을 바꾼다 */
 @media (max-width: 479px) { .seg--wrap { grid-auto-flow: row; grid-template-columns: repeat(3, 1fr); } }
+
+/* 모음 페이지 — 상황별 상자 */
+.situ { display: grid; gap: 16px; }
+@media (min-width: 768px) { .situ { grid-template-columns: 1fr 1fr; } }
+.situ__box { padding: clamp(20px, 3vw, 30px); background: #fff; border: 1px solid var(--line); border-radius: var(--r-lg); box-shadow: var(--shadow-md); }
+.situ__box h2 { font-size: 1.25rem; margin-bottom: .375rem; }
+.situ__box p { color: var(--muted); font-size: var(--fs-sm); margin-bottom: 1rem; }

@@ -20,7 +20,8 @@
         <ul class="footer__links">
           {# 앵커 #cat-<key> 는 홈 템플릿의 분야 id 와 짝이다 #}
           <li><a href="{{ home }}#cat-weather-road">{{ h['home.section.weatherRoad'] }}</a></li>
-          {% if homeLang == 'ko' %}<li><a href="{{ home }}#cat-realestate">{{ h['home.section.realestate'] }}</a></li>{% endif %}
+          {% if homeLang == 'ko' %}<li><a href="{{ home }}#cat-realestate">{{ h['home.section.realestate'] }}</a></li>
+          <li><a href="/calculator/">부동산 계산기</a></li>{% endif %}
           <li><a href="{{ home }}#cat-daily-tool">{{ h['home.section.dailyTool'] }}</a></li>
           <li><a href="{{ home }}#cat-learning">{{ h['home.section.learning'] }}</a></li>
         </ul>

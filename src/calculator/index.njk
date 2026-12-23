@@ -1,0 +1,47 @@
+---
+layout: layouts/v2.njk
+lang: ko
+title: "부동산 계산기 모음 — 취득세·중개보수·증여세·전월세"
+description: "집을 살 때, 팔 때, 가족에게 줄 때, 전세와 월세를 바꿀 때 필요한 계산기를 상황별로 모았습니다. 취득세, 중개보수, 증여세, 전월세 전환을 가입 없이 웹에서 바로 계산합니다."
+pageCss: /assets/css/calc.css?v=20261223d
+---
+{# 웹 계산기 모음 — 상황별 안내. 계산기를 더하면 _data/calculators.json(공통 탭)과 여기를 같이 고친다. 양도세는 웹 계산기가 생기면 주소를 바꾼다 #}
+<section class="calc-hero dark">
+  <div class="wrap">
+    <h1>부동산 계산기</h1>
+    <p class="lead">지금 상황을 고르면 필요한 계산기를 바로 열 수 있습니다. 가입 없이 쓰고, 입력한 금액은 서버로 보내지 않습니다.</p>
+  </div>
+</section>
+
+<section class="calc" aria-label="상황별 계산기">
+  <div class="wrap">
+    <div class="situ">
+      <div class="situ__box">
+        <h2>집을 살 때</h2>
+        <p>집값 말고도 세금과 중개보수가 듭니다.</p>
+        <a class="calc__next" href="/acqtax/calculator/"><span><strong>취득세</strong><small>주택 수와 조정대상지역에 따른 세금</small></span><b aria-hidden="true">→</b></a>
+        <a class="calc__next" href="/realestatecal/calculator/"><span><strong>매매 중개보수</strong><small>법정 상한과 부가세 포함 금액</small></span><b aria-hidden="true">→</b></a>
+      </div>
+      <div class="situ__box">
+        <h2>집을 팔 때</h2>
+        <p>판 이익에 양도세가 붙습니다.</p>
+        <a class="calc__next" href="/transtax/"><span><strong>양도세</strong><small>앱에서 계산합니다. 앱 소개로 이동</small></span><b aria-hidden="true">→</b></a>
+        <a class="calc__next" href="/realestatecal/calculator/"><span><strong>매매 중개보수</strong><small>파는 쪽도 따로 냅니다</small></span><b aria-hidden="true">→</b></a>
+      </div>
+      <div class="situ__box">
+        <h2>가족에게 주거나 받을 때</h2>
+        <p>받는 사람이 세금을 냅니다.</p>
+        <a class="calc__next" href="/gifttax/calculator/"><span><strong>증여세</strong><small>현금과 부동산, 부동산이면 취득세까지</small></span><b aria-hidden="true">→</b></a>
+        <a class="calc__next" href="/acqtax/calculator/#object=house&reason=inherit"><span><strong>상속 취득세</strong><small>상속받은 집의 취득세</small></span><b aria-hidden="true">→</b></a>
+      </div>
+      <div class="situ__box">
+        <h2>전세나 월세로 살 때</h2>
+        <p>조건을 바꾸기 전에 금액부터 비교하세요.</p>
+        <a class="calc__next" href="/junsewolse/calculator/"><span><strong>전월세 전환</strong><small>전세를 월세로, 월세를 전세로</small></span><b aria-hidden="true">→</b></a>
+        <a class="calc__next" href="/realestatecal/calculator/#trade=jeonse"><span><strong>전세 중개보수</strong><small>전세 보증금에 따른 상한</small></span><b aria-hidden="true">→</b></a>
+        <a class="calc__next" href="/realestatecal/calculator/#trade=wolse"><span><strong>월세 중개보수</strong><small>보증금과 월세를 환산한 상한</small></span><b aria-hidden="true">→</b></a>
+      </div>
+    </div>
+    <p class="calc__hint" style="margin-block:2rem clamp(64px,9vw,120px)">계산 결과는 참고용입니다. 앱과 같은 계산식을 쓰며, 정부기관이 운영하지 않습니다.</p>
+  </div>
+</section>

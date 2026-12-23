@@ -13,5 +13,10 @@
     "key": "gifttax",
     "name": "증여세",
     "url": "/gifttax/calculator/"
+  },
+  {
+    "key": "junsewolse",
+    "name": "전월세",
+    "url": "/junsewolse/calculator/"
   }
 ]
