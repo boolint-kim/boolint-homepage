@@ -68,7 +68,8 @@
     $('jojung-field').hidden = !askJojung;
     $('area-field').hidden = !house;
     $('etc-hint').hidden = house;
-    const hint = !house ? '' : reason === 'buy' && qty === '2' ? '이사하느라 잠깐 2주택이 되고 3년 안에 먼저 살던 집을 팔 예정이면 1주택을 고르세요(일시적 2주택).'
+    const hint = !house ? '' : reason === 'buy' && qty === '2' ? '이사하느라 잠깐 2주택이 되고 3년(두 집 모두 조정대상지역이면 2년) 안에 먼저 살던 집을 팔 예정이면 1주택을 고르세요(일시적 2주택).'
+      : reason === 'buy' && (qty === '3' || qty === '4') ? '공시가격 1억 원 이하(서울·경기·인천 밖은 2억 원 이하)인 집은 중과하지 않으니 1주택을 고르세요. 정비구역의 집은 제외합니다.'
       : reason === 'buy' && qty === 'corp' ? '법인의 중과 제외 주택은 앱에서 계산할 수 있습니다.'
       : reason === 'inherit' && qty === '1' ? '집이 없던 가구가 상속으로 1주택이 되는 경우입니다.' : '';
     $('qty-hint').textContent = hint;
