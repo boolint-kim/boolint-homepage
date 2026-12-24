@@ -191,7 +191,7 @@ homepage/
 - git push 허용
 
 ## 완료된 작업
-- ✅ 2026-12-24 **AI·검색엔진용 정보** — JSON-LD(`tools/jsonld.js` 가 주소와 apps.json 으로 자동 생성: 홈 Organization·앱 SoftwareApplication·계산기 WebApplication), sitemap `lastmod`(`tools/lastmod.js`), 계산기 4종 제목 아래 기준일(`calc-hero__asof` — **세율·요율을 다시 확인하면 이 날짜도 고친다**). 학습용 AI 크롤러 허용(Cloudflare zone 설정 `ai_training`, boolint.com 전체 서브도메인 공통). 새 앱은 apps.json 만 채우면 JSON-LD 가 따라온다
+- ✅ 2026-12-24 **AI·검색엔진용 정보** — JSON-LD(`tools/jsonld.js` 가 주소와 apps.json 으로 자동 생성: 홈 Organization·앱 SoftwareApplication·계산기 WebApplication), sitemap `lastmod`(`tools/lastmod.js`), 계산기 4종 제목 아래 기준일(`calc-hero__asof` — **세율·요율을 다시 확인하면 이 날짜도 고친다**). 학습용 AI 크롤러 허용(Cloudflare 보안 설정 ▸ AI Crawler 정책 `ai_training=disabled`, **서브도메인까지 zone 공통**). ⚠️ **Bot Preference Sync 는 켜지 말 것** — Agent 정책이 `only_on_ad_pages` 라 켜면 robots.txt 에 ChatGPT-User·Claude-User 전면 Disallow 가 붙는다(실제로 겪음). 꺼 두면 `public/robots.txt` 가 그대로 나간다. 새 앱은 apps.json 만 채우면 JSON-LD 가 따라온다
 - ✅ 2026-12-23 **웹 계산기 4호** `/junsewolse/calculator/`(전세 ↔ 월세, 월세 인상·상가 수익률은 앱으로) + **모음 페이지 `/calculator/`**(상황별 — 살 때·팔 때·가족·전월세. 푸터 "부동산 계산기" 와 각 계산기의 "계산기 전체 보기" 로 들어온다). 계산기를 더하면 calculators.json 과 모음 페이지를 같이 고친다. 양도세는 지금 앱 소개로 보낸다. ⚠️ **기준금리가 바뀌면** 화면은 app-data `rates.json` 으로 저절로 바뀌지만, 전월세 페이지 HTML 의 검색엔진용 사본(`data-f`, 표 `t-wolse`·제목의 5.25%)은 손으로 고친다
 - ✅ 2026-12-23 취득세 계산기 안내 두 곳 수정: 일시적 2주택은 두 집 모두 조정대상지역이면 2년(지방세법 시행령 제28조의5, 2026-09-30 개정), 저가주택 중과 제외는 수도권 밖 2억 원 이하(제28조의2 1호). 저가주택은 이어서 화면에 "공시가격이 낮은 집" 칸을 넣었다(`#low=1`, 같은 날 배포)
 - ✅ 2026-12-23 **웹 계산기 3호** `/gifttax/calculator/`(증여세 + 부동산 증여 취득세 — 부담부증여·농지는 앱으로 안내). 취득세 계산기에서 증여를 고르면 "증여세도 계산하기" 로 이어진다. 10년 안에 받은 금액의 "그때 세금" 은 묻지 않고 그 금액만으로 추정한다(앱의 수증자 비교와 같은 방식). 다음은 전월세와 모음 페이지 `/calculator/`
