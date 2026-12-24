@@ -3,7 +3,7 @@ layout: layouts/v2.njk
 lang: ko
 title: "중개수수료 계산기 — 매매·전세·월세 복비 바로 계산"
 description: "부동산 중개수수료(중개보수, 복비)를 웹에서 바로 계산합니다. 매매·전세·월세 금액만 넣으면 법정 상한요율과 한도액을 적용하고, 월세 환산과 부가세 10% 포함 금액까지 보여 줍니다."
-pageCss: /assets/css/calc.css?v=20261223d
+pageCss: /assets/css/calc.css?v=20261224a
 pageJs: /assets/js/calc-brokerage.js?v=20261223d
 ---
 {# 동작하는 웹 계산기. 계산은 calc.boolint.com/brokerage.js(정본 ~/server/calc-kr) — 요율은 거기서 고친다.
@@ -21,6 +21,7 @@ pageJs: /assets/js/calc-brokerage.js?v=20261223d
     {% include "v2/calc-tabs.njk" %}
     <h1>중개수수료 계산기</h1>
     <p class="lead">매매·전세·월세 금액을 넣으면 법정 상한 중개보수(복비)를 바로 계산합니다. 입력한 금액은 서버로 보내지 않습니다.</p>
+    <p class="calc-hero__asof"><time datetime="2026-12">2026년 12월</time> 기준 법정 상한요율로 계산합니다.</p>
     <a href="/realestatecal/" class="calc-hero__app">중개보수 앱 소개 보기 →</a>
     <a href="/calculator/" class="calc-hero__app">계산기 전체 보기 →</a>
   </div>

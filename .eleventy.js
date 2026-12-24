@@ -1,4 +1,5 @@
 // 11ty 설정
+const jsonLd = require("./tools/jsonld.js");
 
 // 영어 홈 노출 여부 (showInEnglish 명시값 우선, 미지정 시 koreaOnly의 반대)
 function inEnglishHome(app) {
@@ -32,6 +33,9 @@ module.exports = function(eleventyConfig) {
   eleventyConfig.addFilter("visibleIn", function(apps, lang) {
     return (apps || []).filter(a => !a.hidden && (lang === "en" ? inEnglishHome(a) : inKoreanHome(a)));
   });
+
+  // 구조화 데이터(JSON-LD) 문자열. 해당 없는 페이지는 빈 문자열
+  eleventyConfig.addFilter("jsonLd", jsonLd);
 
   // 카테고리로 거르기
   eleventyConfig.addFilter("inCategory", function(apps, category) {

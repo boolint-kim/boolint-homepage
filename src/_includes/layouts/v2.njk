@@ -26,6 +26,10 @@
   <link rel="alternate" hreflang="{{ alternateLang }}" href="{{ site.url }}{{ alternateUrl }}">
   {% endif %}
 
+  {# 구조화 데이터 — 검색엔진·AI 용. 내용은 tools/jsonld.js 가 apps.json 으로 만든다 #}
+  {% set ld = { url: page.url, lang: lang or 'ko', title: title, description: description, site: site, apps: apps, lastmod: lastmod } | jsonLd %}
+  {% if ld %}<script type="application/ld+json">{{ ld | safe }}</script>{% endif %}
+
   {# Favicon #}
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">

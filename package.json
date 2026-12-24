@@ -4,7 +4,7 @@
   "description": "boolint.com 개발자 홈페이지",
   "scripts": {
     "dev": "npx @11ty/eleventy --serve --port=8080",
-    "build": "npx @11ty/eleventy",
+    "build": "npx @11ty/eleventy && node tools/lastmod.js && npx @11ty/eleventy --quiet",
     "clean": "rm -rf _site"
   },
   "devDependencies": {

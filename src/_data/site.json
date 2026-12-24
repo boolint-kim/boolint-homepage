@@ -6,5 +6,9 @@
     "en": "boolint Developer Homepage"
   },
   "author": "boolint",
+  "sameAs": [
+    "https://play.google.com/store/apps/dev?id=9024621166638612505",
+    "https://apps.apple.com/developer/id1679263670"
+  ],
   "year": 2026
 }

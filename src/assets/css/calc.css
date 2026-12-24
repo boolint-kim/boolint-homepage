@@ -5,6 +5,7 @@
 .calc-hero__app + .calc-hero__app { margin-left: 1.25rem; }
 .calc-hero h1 { font-size: var(--fs-h1); font-weight: 800; letter-spacing: -.03em; margin-bottom: .75rem; }
 .calc-hero .lead { max-width: 38rem; }
+.calc-hero__asof { margin-top: .5rem; color: #b9c4d6; font-size: var(--fs-sm); }
 
 .calc { position: relative; z-index: 2; margin-top: clamp(-72px, -6vw, -56px); }
 .calc__card {
