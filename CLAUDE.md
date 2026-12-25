@@ -92,6 +92,7 @@
 /agemap/help/backup/           → 백업/복원
 
 # 기타
+/about/, /en/about/            → 제작자 소개 (푸터 "소개", 2026-12-25)
 /privacy/, /en/privacy/        → 개인정보처리방침
 /404.html                      → 404
 /sitemap.xml                   → 사이트맵
@@ -180,7 +181,7 @@ homepage/
 ## 검증
 - 로컬: `npm run dev` → localhost:8080
 - ★ **커밋 전에 `npm run build`** — 글자가 바뀐 페이지의 날짜를 `src/_data/lastmod.json` 에 올린다(sitemap `lastmod`·JSON-LD `dateModified`). 이 파일을 같이 커밋한다. Cloudflare 는 `npx @11ty/eleventy` 만 돌려 날짜를 만들지 않는다
-- 빌드: `npm run build` → `_site/` 확인 (71개 파일). ⚠️ `_site/` 는 지운 파일이 남으므로 링크 검사는 `--output=<새 폴더>` 로 깨끗하게 빌드해서 할 것
+- 빌드: `npm run build` → `_site/` 확인 (73개 파일). ⚠️ `_site/` 는 지운 파일이 남으므로 링크 검사는 `--output=<새 폴더>` 로 깨끗하게 빌드해서 할 것
 - 배포: git push → Cloudflare Pages 자동 배포
 
 ## 남은 작업
@@ -191,6 +192,7 @@ homepage/
 - git push 허용
 
 ## 완료된 작업
+- ✅ 2026-12-25 제작자 소개 `/about/`·`/en/about/` — 앱 이름은 나열하지 않고 홈의 분야만 적는다(앱이 늘거나 개명돼도 안 고치게). 티스토리 `boolint.tistory.com/page/about`·유튜브 Boolint Apps 소개와 내용이 맞는다. 아이콘 메이커에 App Store 링크 추가
 - ✅ 2026-12-24 **AI·검색엔진용 정보** — JSON-LD(`tools/jsonld.js` 가 주소와 apps.json 으로 자동 생성: 홈 Organization·앱 SoftwareApplication·계산기 WebApplication), sitemap `lastmod`(`tools/lastmod.js`), 계산기 4종 제목 아래 기준일(`calc-hero__asof` — **세율·요율을 다시 확인하면 이 날짜도 고친다**). 학습용 AI 크롤러 허용(Cloudflare 보안 설정 ▸ AI Crawler 정책 `ai_training=disabled`, **서브도메인까지 zone 공통**). ⚠️ **Bot Preference Sync 는 켜지 말 것** — Agent 정책이 `only_on_ad_pages` 라 켜면 robots.txt 에 ChatGPT-User·Claude-User 전면 Disallow 가 붙는다(실제로 겪음). 꺼 두면 `public/robots.txt` 가 그대로 나간다. 새 앱은 apps.json 만 채우면 JSON-LD 가 따라온다
 - ✅ 2026-12-23 **웹 계산기 4호** `/junsewolse/calculator/`(전세 ↔ 월세, 월세 인상·상가 수익률은 앱으로) + **모음 페이지 `/calculator/`**(상황별 — 살 때·팔 때·가족·전월세. 푸터 "부동산 계산기" 와 각 계산기의 "계산기 전체 보기" 로 들어온다). 계산기를 더하면 calculators.json 과 모음 페이지를 같이 고친다. 양도세는 지금 앱 소개로 보낸다. ⚠️ **기준금리가 바뀌면** 화면은 app-data `rates.json` 으로 저절로 바뀌지만, 전월세 페이지 HTML 의 검색엔진용 사본(`data-f`, 표 `t-wolse`·제목의 5.25%)은 손으로 고친다
 - ✅ 2026-12-23 취득세 계산기 안내 두 곳 수정: 일시적 2주택은 두 집 모두 조정대상지역이면 2년(지방세법 시행령 제28조의5, 2026-09-30 개정), 저가주택 중과 제외는 수도권 밖 2억 원 이하(제28조의2 1호). 저가주택은 이어서 화면에 "공시가격이 낮은 집" 칸을 넣었다(`#low=1`, 같은 날 배포)

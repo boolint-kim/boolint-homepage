@@ -1,5 +1,6 @@
 // 구조화 데이터(JSON-LD) — 주소를 보고 페이지 종류를 정한다. 앱 정보는 apps.json 이 정본이라 페이지마다 따로 쓸 것이 없다
 //   홈                    → Organization + WebSite
+//   /about/               → AboutPage
 //   /{slug}/              → SoftwareApplication (apps.json 에 있는 앱만)
 //   /{slug}/calculator/   → WebApplication
 //   그 밖(도움말·방침 등)  → 없음
@@ -35,6 +36,15 @@ module.exports = function(d) {
       url: site.url + url,
       inLanguage: lang,
       publisher: { "@id": orgId }
+    });
+  } else if (url === "/about/" || url === "/en/about/") {
+    graph.push({
+      "@type": "AboutPage",
+      name: title,
+      description,
+      url: site.url + url,
+      inLanguage: lang,
+      mainEntity: { ...org, description }
     });
   } else {
     const m = url.match(/^\/(?:en\/)?([a-z0-9]+)\/(calculator\/)?$/);
