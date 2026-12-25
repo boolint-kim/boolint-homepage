@@ -318,7 +318,8 @@
       "ko": "/assets/images/iconmixer/feature-banner-ko.webp",
       "en": "/assets/images/iconmixer/feature-banner-en.webp"
     },
-    "platform": ["android"],
+    "platform": ["android", "ios"],
+    "appStoreUrl": "https://apps.apple.com/app/id6822566520",
     "hasHelp": false,
     "category": "daily-tool"
   },

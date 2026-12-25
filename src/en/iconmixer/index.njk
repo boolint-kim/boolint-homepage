@@ -2,7 +2,7 @@
 layout: layouts/v2.njk
 lang: en
 title: "Icon Maker — Your own app icon in three layers"
-description: "Stack two icons and a background to make app icons, logos and profile pictures, browse Style ideas built from your design, and export PNGs in the sizes you need. Free for Android."
+description: "Stack two icons and a background to make app icons, logos and profile pictures, browse Style ideas built from your design, and export PNGs in the sizes you need. Free for Android and iOS."
 alternateLang: ko
 alternateUrl: /iconmixer/
 ---
@@ -14,11 +14,11 @@ alternateUrl: /iconmixer/
 
 {{ m.appHero({
   app: app, lang: 'en',
-  category: 'Daily Tools & Maker', tags: ['Android', 'Free'],
+  category: 'Daily Tools & Maker', tags: ['Android · iOS', 'Free'],
   title: 'Icon Maker',
   lead: 'Front icon, back icon, background — stack three layers to make your own app icon, logo or profile picture. Let Style ideas suggest variations, then export PNGs in the sizes you need. No design skills required.',
-  playUrl: playUrl,
-  facts: ['No sign-up', 'Designs stay on your device', 'English · Korean', 'Dark mode'],
+  playUrl: playUrl, appStoreUrl: app.appStoreUrl,
+  facts: ['No sign-up', 'Designs stay on your device', 'English + 6 languages', 'Dark mode'],
   shots: [
     { src: shots + '01_overview.webp', w: 720, h: 1616 },
     { src: shots + '08_style_board.webp', w: 720, h: 1616 }
@@ -129,10 +129,10 @@ alternateUrl: /iconmixer/
 {{ m.trust([
   { icon: 'lock', title: 'Privacy', items: ['No sign-up, no login. Open the app and start making', 'Your designs and chosen photos stay on your device — nothing is uploaded', 'The network is used only to show ads and to fetch the sample photo list', '<strong>Ads</strong>: the app is free and uses Google AdMob. The AdMob SDK sends the advertising ID and impression/click data to Google.'] },
   { icon: 'shield', title: 'Icon licenses', items: ['Material Icons — Apache License 2.0', 'Font Awesome Free — SIL OFL 1.1', 'MDI / Material Symbols', 'Full details in the in-app license screen'] },
-  { icon: 'devices', title: 'App info', items: ['Android', 'English / Korean', 'Free (contains ads, no in-app purchases)'] }
+  { icon: 'devices', title: 'App info', items: ['Android · iOS', 'English · Korean · Spanish · Portuguese · German · Indonesian · French', 'Free (contains ads, no in-app purchases)'] }
 ]) }}
 
 {{ m.cta({ app: app, lang: 'en', title: 'Your own icon, in three layers',
   lead: 'No sign-up — open the app and start making.',
-  playUrl: playUrl,
-  note: 'Free · Contains ads · No in-app purchases · Android · English / Korean' }) }}
+  playUrl: playUrl, appStoreUrl: app.appStoreUrl,
+  note: 'Free · Contains ads · No in-app purchases · Android · iOS · 7 languages' }) }}

@@ -2,7 +2,7 @@
 layout: layouts/v2.njk
 lang: ko
 title: "아이콘 메이커 — 레이어 3장으로 나만의 앱 아이콘"
-description: "아이콘 두 장과 배경 한 장을 겹쳐 앱 아이콘·로고·프로필 이미지를 만들고, 스타일 추천으로 변형을 둘러본 뒤 PNG로 내보내는 안드로이드 앱."
+description: "아이콘 두 장과 배경 한 장을 겹쳐 앱 아이콘·로고·프로필 이미지를 만들고, 스타일 추천으로 변형을 둘러본 뒤 PNG로 내보내는 무료 앱. Android·iOS."
 alternateLang: en
 alternateUrl: /en/iconmixer/
 ---
@@ -14,11 +14,11 @@ alternateUrl: /en/iconmixer/
 
 {{ m.appHero({
   app: app, lang: 'ko',
-  category: '일상 도구·만들기', tags: ['Android', '무료'],
+  category: '일상 도구·만들기', tags: ['Android · iOS', '무료'],
   title: '아이콘 메이커',
   lead: '위 아이콘, 아래 아이콘, 배경 — 레이어 세 장을 겹쳐 나만의 앱 아이콘·로고·프로필 이미지를 만듭니다. 스타일 추천으로 변형을 둘러본 뒤 원하는 크기의 PNG 로 내보냅니다. 디자인 프로그램을 몰라도 됩니다.',
-  playUrl: playUrl,
-  facts: ['회원가입 없음', '디자인은 기기에만', '한국어·영어', '다크 모드'],
+  playUrl: playUrl, appStoreUrl: app.appStoreUrl,
+  facts: ['회원가입 없음', '디자인은 기기에만', '한국어·영어 등 7개 언어', '다크 모드'],
   shots: [
     { src: shots + '01_overview.webp', w: 720, h: 1616 },
     { src: shots + '08_style_board.webp', w: 720, h: 1616 }
@@ -129,10 +129,10 @@ alternateUrl: /en/iconmixer/
 {{ m.trust([
   { icon: 'lock', title: '프라이버시', items: ['회원가입·로그인 없음. 열면 곧장 만들기', '만든 디자인과 고른 사진은 기기에 머묾 — 서버로 업로드하지 않음', '네트워크는 광고 표시와 샘플 사진 목록을 받을 때만', '<strong>광고 고지</strong>: 무료 운영을 위해 Google AdMob 광고를 사용합니다. AdMob SDK는 광고 ID와 노출·클릭 데이터를 Google에 전송합니다.'] },
   { icon: 'shield', title: '아이콘 라이선스', items: ['Material Icons — Apache License 2.0', 'Font Awesome Free — SIL OFL 1.1', 'MDI / Material Symbols', '자세한 라이선스는 앱 안의 라이선스 화면에'] },
-  { icon: 'devices', title: '앱 정보', items: ['Android', '한국어 / 영어', '무료 (광고 포함, 인앱 결제 없음)'] }
+  { icon: 'devices', title: '앱 정보', items: ['Android · iOS', '한국어 · 영어 · 스페인어 · 포르투갈어 · 독일어 · 인도네시아어 · 프랑스어', '무료 (광고 포함, 인앱 결제 없음)'] }
 ]) }}
 
 {{ m.cta({ app: app, lang: 'ko', title: '나만의 아이콘, 레이어 세 장으로',
   lead: '회원가입 없이 앱을 열면 곧장 만들 수 있습니다.',
-  playUrl: playUrl,
-  note: '무료 · 광고 포함 · 인앱 결제 없음 · Android · 한국어 / 영어' }) }}
+  playUrl: playUrl, appStoreUrl: app.appStoreUrl,
+  note: '무료 · 광고 포함 · 인앱 결제 없음 · Android · iOS · 7개 언어' }) }}
